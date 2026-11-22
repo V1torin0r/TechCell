@@ -26,6 +26,7 @@
 - Depoimentos: the client explicitly authorized writing them, but they are **illustrative placeholders**. Every testimonial block must carry a `<!-- PLACEHOLDER: ... -->` HTML comment and the README must say to replace them with real quotes before publishing. Never present them as verified reviews.
 - No Google Business Profile exists yet: no map embed, no Google reviews. Only an address link to Google Maps search.
 - Services are all six categories, all real: Tela e estética; Energia e carregamento; Áudio, câmera e sensores; Placa-mãe; Software; Complementares e preventivos. Plus sale of accessories.
+- Local SEO must include JSON-LD structured data (`@type: AutoRepair`, name, address, telephone, openingHours) and a keywords meta; added to Task 7 after the final review caught the gap.
 - Use `Logo_TechCell-removebg-preview.png` (transparent) for header/footer; keep `Logo_TechCell.png` as the original. Favicon is a crop of the transparent logo.
 - `git init` and frequent commits are part of the workflow (the folder is not yet a repo — my call, confirm at review).
 

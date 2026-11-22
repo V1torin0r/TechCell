@@ -30,6 +30,10 @@ img {
   display: block;
 }
 
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
 a {
   color: inherit;
 }
@@ -99,8 +103,8 @@ section {
 }
 
 .brand img {
-  width: 180px;
-  height: auto;
+  width: auto;
+  height: 44px;
 }
 
 .nav-toggle {
@@ -292,13 +296,13 @@ section {
   top: 1rem;
 }
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(12px);
   transition: opacity 400ms ease, transform 400ms ease;
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -313,7 +317,7 @@ section {
   }
 
   .brand img {
-    width: 150px;
+    height: 40px;
   }
 
   .contact-item .btn + .btn {

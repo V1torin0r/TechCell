@@ -21,3 +21,13 @@ test("CTA uses ink on green", () => {
   assert.match(cta[0], /background:\s*var\(--color-green\)/);
   assert.match(cta[0], /color:\s*var\(--color-ink\)/);
 });
+
+test("reveal hidden state is gated on JS", () => {
+  assert.match(css, /\.js\s+\.reveal\s*\{/);
+  assert.ok(!/(^|\n)\s*\.reveal\s*\{/.test(css));
+});
+
+test("header logo is compact and sections offset for the sticky header", () => {
+  assert.match(css, /\.brand img\s*\{[^}]*height:\s*\d+px/);
+  assert.match(css, /section\[id\]\s*\{[^}]*scroll-margin-top/);
+});

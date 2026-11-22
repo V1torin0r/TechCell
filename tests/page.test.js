@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { buildWhatsAppUrl, buildPhoneUrl } from "../assets/js/contact.js";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
@@ -78,3 +79,35 @@ test("every img has alt text", () => {
 });
 
 test("skip link exists", () => assert.match(html, /<a[^>]+href="#servicos"[^>]*>[^<]*</));
+
+test("skip target is focusable", () => assert.match(html, /id="servicos"[^>]*tabindex="-1"/));
+
+test("JS-active class is set before render", () => {
+  assert.match(html, /document\.documentElement\.classList\.add\("js"\)/);
+});
+
+test("every WhatsApp href matches the builder output", () => {
+  const hrefs = html.match(/href="https:\/\/wa\.me\/[^"]+"/g) ?? [];
+  assert.ok(hrefs.length > 0);
+  const expected = buildWhatsAppUrl("Olá! Vim pelo site da TechCell. Preciso de ajuda.");
+  for (const h of hrefs) assert.equal(h.slice(6, -1), expected);
+});
+
+test("every phone href matches the builder output", () => {
+  const hrefs = html.match(/href="tel:[^"]+"/g) ?? [];
+  assert.ok(hrefs.length > 0);
+  for (const h of hrefs) assert.equal(h.slice(6, -1), buildPhoneUrl());
+});
+
+test("structured data and keywords are present", () => {
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /"@type":\s*"AutoRepair"/);
+  assert.match(html, /"openingHours"/);
+  assert.match(html, /<meta name="keywords"/);
+});
+
+test("service copy matches the reference list", () => {
+  assert.ok(html.includes("botões físicos e flex"));
+  assert.ok(html.includes("backup e transferência de dados"));
+  assert.ok(html.includes("microssoldagem"));
+});
