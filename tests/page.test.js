@@ -65,3 +65,16 @@ test("section ids exist", () => {
   for (const id of ["inicio", "servicos", "produtos", "confianca", "depoimentos", "contato"])
     assert.ok(html.includes(`id="${id}"`), `missing: ${id}`);
 });
+
+test("head has og tags", () => {
+  assert.match(html, /<meta property="og:title"/);
+  assert.match(html, /<meta property="og:description"/);
+});
+
+test("every img has alt text", () => {
+  const imgs = html.match(/<img[^>]*>/g) ?? [];
+  assert.ok(imgs.length > 0);
+  for (const img of imgs) assert.match(img, /alt="[^"]+"/);
+});
+
+test("skip link exists", () => assert.match(html, /<a[^>]+href="#servicos"[^>]*>[^<]*</));
