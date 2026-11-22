@@ -1,0 +1,31 @@
+:root {
+  --color-green: #75DD02;
+  --color-ink: #0C1014;
+  --color-white: #FFFFFF;
+  --color-gray: #666666;
+  --color-gray-light: #D9D9D9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+}
