@@ -17,6 +17,23 @@ export function initNavToggle() {
   });
 }
 
+export function initTicket() {
+  const ticket = document.querySelector(".os-ticket");
+  const link = document.querySelector(".os-submit");
+  const model = document.querySelector("#os-model");
+  const problem = document.querySelector("#os-problem");
+  if (!ticket || !link || !model || !problem) return;
+
+  const updateLink = () => {
+    const device = model.value.trim() || "___";
+    const fault = problem.value.trim() || "___";
+    const message = `Olá! Vim pelo site da TechCell. Modelo: ${device}. Problema: ${fault}. Posso mandar uma foto.`;
+    link.href = `https://wa.me/5591993455018?text=${encodeURIComponent(message)}`;
+  };
+
+  ticket.addEventListener("input", updateLink);
+}
+
 export function initReveal() {
   const targets = document.querySelectorAll(".reveal");
   if (!targets.length) return;
@@ -40,6 +57,7 @@ export function initReveal() {
 
 function start() {
   initNavToggle();
+  initTicket();
   initReveal();
 }
 

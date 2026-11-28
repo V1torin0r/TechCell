@@ -1,6 +1,6 @@
 ---
 name: TechCell
-description: Assistência técnica de celulares em Barcarena/PA — página única, verde-lima sobre tinta.
+description: Assistência técnica de celulares em Barcarena/PA — página única, painel de ordens de serviço sobre tinta.
 colors:
   signal-lime: "#75DD02"
   workshop-ink: "#0C1014"
@@ -12,6 +12,16 @@ typography:
   display:
     fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "clamp(2rem, 7vw, 3.4rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+  headline:
+    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.15
+  title:
+    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontSize: "1.17rem"
     fontWeight: 700
     lineHeight: 1.15
   lead:
@@ -30,14 +40,24 @@ typography:
     fontWeight: 700
     lineHeight: 1.5
     letterSpacing: "0.08em"
-  small:
+  queueNumeral:
     fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
-    fontSize: "0.9rem"
-    fontWeight: 400
-    lineHeight: 1.5
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1
+  ticketNumeral:
+    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1.1
   quote:
     fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "1.05rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  small:
+    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontSize: "0.9rem"
     fontWeight: 400
     lineHeight: 1.5
   compactBody:
@@ -46,9 +66,9 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  sm: "6px"
-  md: "10px"
-  lg: "16px"
+  paper: "2px"
+  panel: "4px"
+  control: "6px"
 spacing:
   xs: "0.5rem"
   sm: "0.75rem"
@@ -61,31 +81,32 @@ components:
   button-primary:
     backgroundColor: "{colors.signal-lime}"
     textColor: "{colors.workshop-ink}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.control}"
     padding: "12px 20px"
     height: "44px"
   button-secondary:
-    backgroundColor: "{colors.workshop-ink}"
+    backgroundColor: "transparent"
     textColor: "{colors.paper-white}"
-    rounded: "{rounded.sm}"
+    border: "1px solid {colors.paper-white}"
+    rounded: "{rounded.control}"
     padding: "12px 20px"
     height: "44px"
-  nav-toggle:
-    backgroundColor: "transparent"
-    textColor: "{colors.workshop-ink}"
-    rounded: "{rounded.sm}"
-    padding: "8px 14px"
-    height: "44px"
-  service-card:
+  os-ticket:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.workshop-ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.panel}"
+    padding: "24px"
+  service-ticket:
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.workshop-ink}"
+    border: "1px solid {colors.bench-line}"
+    rounded: "{rounded.paper}"
     padding: "20px"
-  trust-item:
+  board:
     backgroundColor: "{colors.workshop-ink}"
     textColor: "{colors.paper-white}"
-    rounded: "{rounded.md}"
-    padding: "18px"
+    rounded: "{rounded.panel}"
+    padding: "32px 20px"
   sticky-cta:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.workshop-ink}"
@@ -97,166 +118,151 @@ components:
 
 ## Overview
 
-**Creative North Star: "A Placa da Oficina" (The Workshop Sign)**
+**Creative North Star: "O Painel da Banca" (The Bench Board).**
 
-The page behaves like a shop sign seen from the sidewalk: one loud, legible color against a dark ground, everything readable at a glance, nothing there to be admired. Lime marks where to act and where a block begins; ink gives the sign its weight; white paper carries the facts. There is no texture, no glass, no gradient-as-decoration. The only gradient on the page is the placeholder graphic standing in for photography.
+The page behaves like the order board behind a neighborhood repair counter: a painted near-black surface where every repair front is a numbered service ticket, and where the visitor can open their own ticket in one step. The board is the world's material, not a picture pasted onto a landing page. A visitor recognizes the counter before they read a sentence, reads six ticketed services at a glance, and acts on a lime ticket button.
 
-The system is **direct and contrastado**. Hierarchy comes from weight, scale, and blocks of color — not from shadows, borders on every side, or motion. Sections alternate between paper and ink so the eye resets between claims. Type is a single system family, deliberately: no webfont means no network dependency and no flash of unstyled text, which matters for a page loaded on a phone in a hurry.
+This replaces the earlier "workshop sign" world. The palette is unchanged because the client pinned the logo's lime, white, black and gray; the composition, component vocabulary, and material are replaced. Hierarchy comes from scale, weight, and the board's ruled rows — not from shadows, icon tiles, gradients, or a gallery of equal marketing cards. Type is one system stack, so the page loads instantly for a visitor on a phone in a hurry.
 
-The world is built for a visitor who is worried about a broken phone, not for a design audience. Trust is shown with facts (address, hours, guarantee, free diagnosis) laid out like a counter, not with atmosphere. The system is small on purpose: six colors, three radii, one shadow.
+The system is **direct, legible, and working**. It is built for someone worried about a broken phone, not for a design audience: trust is shown with a free quote, a real address, hours, a phone number, and six named repair fronts.
 
-**Key Characteristics:**
-- Lime as signal only — action and edge, never body text, never a decorative fill.
-- Ink bands as structure; white paper between them.
-- One type family, bold where it matters, 400 everywhere else.
-- Flat by default; a single shadow on the hero block.
-- Edges do the accent work: 3px header underline, 4px bars on cards and trust items.
-- No photography, no invented imagery; the hero art is a marked placeholder.
+**Key characteristics:**
+- The ink board is the dominant surface; white paper tickets sit on it like jobs clipped to a counter.
+- Lime marks a ticket number, an action, and an edge — never a paragraph.
+- A two-field ticket in the first viewport composes the WhatsApp message; the action works, not just points.
+- State is a word ("Atendimento aberto", "Em análise"), never a color alone.
+- Flat by default, one authored reveal moment, no invented photography.
 
 ## Colors
 
-A two-tone system with two grays for quiet text and one off-white for section separation. The palette is a binding identity constraint from the client: the logo's lime, white, black, and gray were kept, and a dark green (#0D4715) was explicitly discarded.
+The palette is a binding client constraint: the logo's lime, white, black and gray were kept; a dark green (`#0D4715`) was considered and discarded.
 
 ### Primary
 
-- **Lime de Sinalização** (`#75DD02`): the only accent. Fills primary buttons, the header underline, the top bar of service cards, the left bar of trust items, and the skip link. It also appears as a flat disc inside the placeholder hero graphic. It is never used as text on white and never as a large decorative field.
+- **Lime de Sinalização** (`#75DD02`): fills primary buttons, the ticket-number chips, the header underline, the sticky bar's top edge, the skip link, and focus rings on dark surfaces. Never body text on white — that fails AA. Held to ≤10% of any viewport.
 
 ### Secondary
 
-- **Preto de Oficina** (`#0C1014`): the structural dark. Background of the trust band and the footer, text on lime, secondary button fill, and the 2px border of the menu toggle. It is near-black rather than pure black, so it reads as painted metal instead of a void.
+- **Preto de Oficina** (`#0C1014`): the painted board behind the hero, the guarantees, the service tickets, and the contact close; text on lime; near-black rather than pure black.
 
 ### Neutral
 
-- **Branco Papel** (`#FFFFFF`): the page canvas and the fill of service cards and testimonial quotes.
-- **Cinza Grafite** (`#666666`): supporting text — section subtitles, card body copy, hero lead, testimonial attribution.
-- **Cinza de Bancada** (`#D9D9D9`): 1px hairlines on cards, quotes, and contact items; also the secondary text inside ink bands.
-- **Papel Esverdeado** (`#F7F8F5`): the accessories band, a barely-green white that separates it from the sections above and below without a border.
+- **Branco Papel** (`#FFFFFF`): the page canvas and every ticket.
+- **Cinza Grafite** (`#666666`): supporting prose on paper.
+- **Cinza de Bancada** (`#D9D9D9`): 1px hairlines on tickets and quotes; secondary text on ink.
+- **Papel Esverdeado** (`#F7F8F5`): the accessories band, separating it without a border.
 
-### Named Rules
+### Named rules
 
-**The Lime Is a Signal Rule.** Lime is applied to ≤10% of any viewport. It marks an action, an edge, or a block boundary. If it is filling space for emphasis, it is wrong.
+**The Signal Rule.** Lime marks an action, an edge, or a ticket identity. Lime filling space for emphasis is wrong.
 
-**The Ink Band Rule.** Dark surfaces carry facts, not narrative. Trust facts, the footer, and the contact CTA may sit on ink; paragraphs of explanation may not.
+**The Board Rule.** Dark surfaces carry the working material — tickets, facts, the close. Explanatory paragraphs stay on paper.
 
 ## Typography
 
-**Display Font:** "Segoe UI" (with Roboto, Arial, sans-serif)
-**Body Font:** "Segoe UI" (with Roboto, Arial, sans-serif)
-**Label/Mono Font:** none — labels use the body stack in uppercase.
+**Display and body:** "Segoe UI" with Roboto, Arial, sans-serif. No webfont: no network request, no layout shift, native feel on the audience's phones.
 
-**Character:** A single system stack, no webfont. It renders as the platform's own UI face (Segoe UI on Windows, Roboto on Android), which makes the page feel native and load instantly. The personality is carried by weight and scale, not by the typeface.
+**Character:** weight and scale carry personality — 700 for headings, ticket numbers, buttons, and stamped labels; 600 for nav links; 400 for anything read as a sentence. No 300, 500, or 800.
 
 ### Hierarchy
 
-- **Display** (700, `clamp(2rem, 7vw, 3.4rem)` via `--size-display`, 1.15): the hero `h1` only — the one place the page shouts.
-- **Headline** (700, 1.5rem via `--size-headline`, 1.15): section `h2`. The size is authored, not inherited from the user agent.
-- **Title** (700, 1.17rem via `--size-title`, 1.15): card and contact-item `h3` — a clear step below the headline.
-- **Body** (400, 1rem via `--size-body`, 1.5): all prose. Drops to 15px (`--size-body-compact`) below 640px. Hero lead is 1.1rem and capped at 34rem.
-- **Label** (700, 0.8rem via `--size-label`, 1.5, letter-spacing 0.08em, uppercase): the eyebrow above the `h1`, the only uppercase element on the page.
-- **Quote** (400, 1.05rem via `--size-quote`, 1.5): testimonial copy, one step above body.
-- **Small** (400, 0.9rem via `--size-small`, 1.5): testimonial attribution.
+- **Display** (700, `clamp(2rem, 7vw, 3.4rem)`, 1.15, tracking −0.03em): the hero `h1` only.
+- **Headline** (700, 1.5rem): section `h2`.
+- **Ticket number** (700, 1.75rem, tabular numerals): the lime chip on each service ticket.
+- **Queue number** (700, 1.5rem, tabular numerals): the three example jobs in the first viewport.
+- **Title** (700, 1.17rem): `h3` on tickets and contact items.
+- **Label** (700, 0.8rem, uppercase, 0.08em tracking): stamped field names and states.
+- **Lead** (400, 1.1rem, 1.5): the hero sentence, capped at 38rem.
+- **Body** (400, 1rem, 1.5): prose; 15px below 640px.
+- **Quote** (400, 1.05rem) and **Small** (400, 0.9rem): testimonials and attributions.
 
-Every role is a custom property on `:root`; no text size on the page depends on a browser default. The single system stack and the 400/600/700 weights are unchanged.
+Every size is a `--size-*` token; no role inherits a browser default.
 
-### Named Rules
+### Named rules
 
-**The Two Weights Rule.** 700 for headings, buttons, and labels; 600 for nav links; 400 for everything that is read as a sentence. Nothing on the page uses 300, 500, or 800.
+**The Two Weights Rule.** 700 for headings, buttons, labels and numerals; 600 for nav links; 400 for sentences.
 
-**The No-Webfont Rule.** Typography ships as a system stack. Adding a hosted font must be justified by a measured benefit, because it buys a network request and a layout shift on the audience's slowest connection.
+**The No-Webfont Rule.** Typography ships as a system stack unless a measured benefit justifies a hosted face.
 
 ## Layout
 
-A single-column mobile flow that becomes a two- or three-column grid at 768px. Sections are the unit of rhythm: `3.5rem` vertical, `1.25rem` horizontal on desktop; `2.75rem` and `1rem` below 640px. Content grids cap at **70rem** and center; prose caps at **46rem** (section headings) and **34rem** (hero lead). The hero is a two-column split at 768px (`1.2fr 0.8fr`, min-height 60vh) with the graphic on the right.
+A single-column flow that becomes a two-column hero and three-column ticket grid at 768px. Content caps at **70rem**, prose at **46rem**, hero lead at **38rem**. Sections carry `3.5rem` vertical and `1.25rem` horizontal padding (`2.75rem`/`1rem` below 640px). Anchored sections reserve `5rem` under the sticky header; below 768px the page reserves `5rem` of bottom padding for the sticky CTA.
 
-Breakpoints are behavioral, not tokenized: **640px** tightens spacing and body type; **768px** reveals the horizontal nav, hides the menu toggle and the sticky CTA, shows the header CTA, and switches the grids to 2 columns (trust) and 3 columns (services, testimonials, contact). Anchored sections reserve `5rem` of scroll margin under the sticky header; below 768px the page reserves `5rem` of bottom padding so the sticky CTA never covers content.
+Breakpoints are behavioral: **640px** tightens spacing and body type; **768px** reveals horizontal nav and the header CTA, hides the menu toggle and sticky bar, and switches grids.
 
-### Named Rules
+### Named rules
 
-**The 70rem Bench Rule.** Nothing text-bearing is wider than 70rem; prose is narrower still. Full-bleed is reserved for background color, never for content.
+**The 70rem Bench Rule.** Nothing text-bearing is wider than 70rem; full-bleed is background color only.
 
-**The 360px Floor Rule.** The page must hold at 360px with no horizontal scroll, and every interactive target is at least 44px tall. A layout that only works at 390px is broken.
+**The 360px Floor Rule.** The page holds at 360px with no horizontal scroll; every interactive target is at least 44px tall.
 
 ## Elevation & Depth
 
-Flat by default. Depth is tonal, not lifted: ink bands sit behind white sections and the accessories band uses a barely-there green-white, so the page separates into planes without a single card shadow. The one exception is the hero graphic, which floats with a wide, soft shadow — it is the only object on the page allowed to look physical.
+Flat. Depth is tonal: ink board, white paper, barely-green accessories band. No shadows anywhere in the system.
 
-### Shadow Vocabulary
-
-- **Hero block** (`box-shadow: 0 12px 30px rgba(12, 16, 20, 0.18)`): the placeholder graphic in the hero only. Nothing else in the system uses a shadow.
-
-### Named Rules
-
-**The Flat-By-Default Rule.** Surfaces are flat at rest. If a new element needs a shadow to be understood, the layout is wrong — fix the spacing or the tonal band instead.
+**The Flat-By-Default Rule.** If an element needs a shadow to be understood, fix the spacing or the band instead.
 
 ## Shapes
 
-Rounded but not soft: **6px** on controls (buttons, menu toggle), **10px** on surfaces (cards, quotes, trust items), **16px** on the hero graphic. Cards and quotes are defined by a 1px `#D9D9D9` hairline; the accent is a bar, not a ring — 3px under the header, 4px on top of service cards, 4px on the left of trust items. Nothing is pill-shaped, nothing is clipped, no corner is fully square except the page's full-bleed bands.
+Three radii: **2px** on paper tickets and quote blocks, **4px** on the ticket form and the service board, **6px** on controls. Corners are nearly square — a form or a ticket, not a soft marketing card. Hairlines and ruled rows define containers; lime never outlines a box on all four sides.
 
-### Named Rules
-
-**The Edge Bar Rule.** Accent on a container is a single 3–4px bar on one edge. Lime never outlines a card on all four sides and never becomes a border ring.
+**The Edge Rule.** Accent is a single edge: 3px under the header, 3px above the sticky bar. Lime chips mark ticket identity, not decoration.
 
 ## Components
 
 ### Buttons
 
-Tactile and firm: solid fills, bold labels, 6px corners, a 1px lift on hover.
+- **Shape:** 6px radius, 44px minimum height, 12px 20px padding, bold label.
+- **Primary:** lime fill, ink text — the ticket action, header CTA, contact CTA, sticky bar.
+- **Secondary:** transparent with a 1px white border and white text on ink — the phone call.
+- **Hover / Focus:** 1px lift and 5% dim over 120ms; focus is a 3px ring offset 3px (ink on paper, lime on ink).
+- No tertiary or ghost variant exists.
 
-- **Shape:** 6px radius, minimum height 44px, padding 12px 20px, inline-flex centered.
-- **Primary:** lime fill with ink text — the WhatsApp action, the header CTA, the skip link.
-- **Secondary:** ink fill with white text — "Ver serviços" and the phone call.
-- **Hover / Focus:** hover lifts 1px and dims to 95% brightness over 120ms; focus is a 3px ink outline offset 3px (the lime button needs an ink ring to stay visible).
-- **No tertiary or ghost variant exists.** Do not add one without a real need.
+### Order ticket (signature, first viewport)
 
-### Cards / Containers
+A white panel on the ink board: a stamped uppercase label, two labeled text fields with underline rules, a full-width lime action, and a one-line note about free diagnosis and authorization. With JavaScript, the fields write the model and problem into the WhatsApp message; without it, the fields hide and the same link works with editable placeholders.
 
-- **Corner Style:** 10px.
-- **Background:** white, or `#F7F8F5` for the accessories band.
-- **Border:** 1px `#D9D9D9` on all sides, plus a 4px lime bar on the top edge of service cards.
-- **Shadow Strategy:** none — see Elevation & Depth.
-- **Internal Padding:** 20px (`1.25rem`).
+### Service ticket (signature, board)
+
+A white paper ticket on the ink board: a lime number chip, an `h3` service name, a short description, and a ruled state line ("Atendimento aberto"). Six tickets, numbered 01–06, cover the six real service fronts. Number and state are information, not decoration.
+
+### Guarantee row
+
+Four facts on the ink band, separated by hairlines, each a bold claim with a short explanation in `#D9D9D9`.
+
+### Testimonial quote
+
+White paper block, 1px hairline, 2px radius. The current quotes are illustrative placeholders, marked in the HTML and stated in the section copy; they are not customer proof until authorized real quotes replace them.
 
 ### Navigation
 
-A white sticky bar with a 3px lime bottom border, the logo at 44px height on the left, links at weight 600, and the primary CTA on the right. Below 768px the links collapse into a full-width vertical list toggled by a 44px bordered "Menu" button; the CTA is hidden from the bar (it still exists in the hero and contact). Link hover shifts to graphite; the current section is not marked.
+White sticky bar with a 3px lime bottom edge, 44px logo, 600-weight links, lime CTA on the right. Below 768px the links collapse into a toggled vertical list; the CTA moves to the hero and the sticky bar.
 
-### Sticky Mobile CTA
+### Sticky mobile CTA
 
-A flat white bar fixed to the bottom of the viewport below 768px: one 3px lime top edge and one full-width primary button (max 22rem, 44px tall), with no shadow and no second accent. It carries the same WhatsApp handshake as every other CTA, so the action stays reachable after the hero scrolls away. The page reserves 5rem of bottom padding at the same width so the bar never covers the footer; the bar's own padding uses `env(safe-area-inset-bottom)` for phones with a home indicator. At 768px and up it is `display: none` — the header CTA takes over.
-
-### Trust Item (signature)
-
-A translucent white card (6% opacity) on the ink band, 10px radius, 18px padding, with a 4px lime bar on the left. The fact is a bold `strong` on its own line; the explanation sits under it in `#D9D9D9`. This is the page's most distinctive pattern: a claim and its proof in one block, marked by an edge rather than an icon.
-
-### Testimonial Quote
-
-White blockquote, 1px hairline, 10px radius, 20px padding, quote at 1.05rem, attribution at 0.9rem in graphite. The current quotes are illustrative placeholders and are marked as such in the HTML; the component must not be presented as verified proof until real quotes replace them.
-
-### Section Heading
-
-Centered, capped at 46rem, `h2` plus a graphite subtitle, with 2rem of space below. Every section except the hero opens with one; it is the page's main rhythm marker.
+Flat white bar below 768px with a 3px lime top edge and one full-width primary button; hidden above it. The page reserves room so it never covers the footer.
 
 ## Do's and Don'ts
 
-### Do:
+### Do
 
-- **Do** keep lime to ≤10% of a viewport: buttons, edge bars, the header underline, the skip link.
-- **Do** put dark bands behind facts (trust, footer) and keep long prose on white.
-- **Do** use 44px minimum height for every button, link target, and the menu toggle.
-- **Do** keep the radius split: 6px controls, 10px surfaces, 16px hero art.
-- **Do** let the 1px hairline and one 3–4px accent bar define a container.
-- **Do** keep text on lime as ink (`#0C1014`); lime text on white fails AA.
-- **Do** mark any stand-in content (hero graphic, testimonials) as a placeholder in the code.
-- **Do** keep the WhatsApp action within reach on phones: one sticky bar below 768px, hidden above it, with the page reserving room for it.
-- **Do** author every type size as a `--size-*` token; a role inherited from the browser is a gap in the scale.
+- Do keep lime to ≤10% of a viewport: buttons, ticket chips, edges, focus on dark.
+- Do keep the ink board behind working material and long prose on paper.
+- Do use 44px minimum for every button, link, input, and menu toggle.
+- Do keep the radius split: 2px paper, 4px panels, 6px controls.
+- Do show state as a word or stamp, never as color alone.
+- Do keep text on lime as ink (`#0C1014`); lime text on white fails AA.
+- Do mark stand-in content (testimonials) as illustrative in code and in the UI.
+- Do keep the WhatsApp action within reach on every phone viewport.
+- Do author every size and radius as a token.
 
-### Don't:
+### Don't
 
-- **Don't** introduce the generic repair-shop template look: corporate blue, stock icons, purple gradients, 3D illustrations.
-- **Don't** turn the page into a store: no cart, no struck-through prices, no discount badges, no carousels.
-- **Don't** add glassmorphism, glowing borders, or animation on every element.
-- **Don't** add a shadow to cards, quotes, or the header.
-- **Don't** outline a card in lime on all four sides.
-- **Don't** introduce a webfont, a second type family, or weights outside 400/600/700.
-- **Don't** use `(91) 98524-2860` (the number printed in the logo art) as a contact; the only attendance number is `(91) 99345-5018`.
-- **Don't** present the illustrative testimonials as real customer proof.
+- Don't introduce the generic repair-shop template: corporate blue, stock icons, purple gradients, 3D illustrations.
+- Don't turn the page into a store: no cart, no struck-through prices, no discount badges, no carousels.
+- Don't add glassmorphism, glowing borders, or animation on every element.
+- Don't add shadows to tickets, quotes, panels, or the header.
+- Don't outline a ticket in lime on all four sides.
+- Don't introduce a webfont, a second family, or weights outside 400/600/700.
+- Don't use `(91) 98524-2860` (printed in the logo art) as a contact; only `(91) 99345-5018`.
+- Don't present the illustrative testimonials as real customer proof.
