@@ -31,3 +31,63 @@ test("header logo is compact and sections offset for the sticky header", () => {
   assert.match(css, /\.brand img\s*\{[^}]*height:\s*\d+px/);
   assert.match(css, /section\[id\]\s*\{[^}]*scroll-margin-top/);
 });
+
+test("smooth scrolling only runs when reduced motion is not requested", () => {
+  const media = css.match(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(media, "missing reduced-motion opt-in block");
+  assert.match(media[1], /scroll-behavior:\s*smooth/);
+  assert.ok(!/scroll-behavior/.test(css.replace(media[0], "")), "smooth scrolling is unconditional");
+});
+
+test("reveal hidden state is gated on no-preference for reduced motion", () => {
+  const media = css.match(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(media, "missing reduced-motion opt-in block");
+  assert.match(media[1], /\.js\s+\.reveal\s*\{/);
+  assert.ok(!/\.js\s+\.reveal\s*\{/.test(css.replace(media[0], "")), "reveal hides content outside opt-in");
+});
+
+test("keyboard focus uses an ink ring and a lime ring on ink bands", () => {
+  assert.match(css, /:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--color-ink\)[^}]*outline-offset:\s*3px/);
+  assert.match(css, /\.trust-band\s+:focus-visible[\s\S]{0,160}outline-color:\s*var\(--color-green\)/);
+});
+
+test("every type role is a token and headings use the headline and title steps", () => {
+  for (const [name, value] of Object.entries({
+    display: "clamp(2rem, 7vw, 3.4rem)",
+    headline: "1.5rem",
+    title: "1.17rem",
+    lead: "1.1rem",
+    "body-compact": "15px",
+    label: "0.8rem",
+    quote: "1.05rem",
+    small: "0.9rem",
+  })) assert.ok(css.includes(`--size-${name}: ${value}`), `missing --size-${name}`);
+  assert.match(css, /h2\s*\{[^}]*font-size:\s*var\(--size-headline\)/);
+  assert.match(css, /h3\s*\{[^}]*font-size:\s*var\(--size-title\)/);
+});
+
+test("sticky mobile CTA is a flat bar pinned to the bottom on phones only", () => {
+  const bar = css.match(/\.mobile-cta\s*\{[^}]+\}/);
+  assert.ok(bar, "missing .mobile-cta");
+  assert.match(bar[0], /position:\s*fixed/);
+  assert.match(bar[0], /bottom:\s*0/);
+  assert.match(bar[0], /border-top:\s*3px solid var\(--color-green\)/);
+  assert.ok(!/box-shadow/.test(bar[0]), "the sticky bar must stay flat");
+  assert.match(css, /@media\s*\(min-width:\s*768px\)\s*\{[\s\S]*?\.mobile-cta\s*\{\s*display:\s*none/);
+});
+
+test("mobile layout reserves room so the sticky CTA never covers content", () => {
+  assert.match(css, /@media\s*\(max-width:\s*767px\)\s*\{[\s\S]*?body\s*\{[^}]*padding-bottom:\s*5rem/);
+});
+
+test("the lead role owns its line height so mobile inheritance cannot tighten it", () => {
+  const lead = css.match(/\.hero-lead\s*\{[^}]+\}/);
+  assert.ok(lead, "missing .hero-lead");
+  assert.match(lead[0], /line-height:\s*1\.5/);
+});
+
+test("every inline link meets the 44px touch target floor", () => {
+  const rule = css.match(/\.site-nav a,\s*\.contact-item a,\s*\.site-footer a\s*\{([^}]*)\}/);
+  assert.ok(rule, "missing shared inline-link target rule");
+  assert.match(rule[1], /min-height:\s*44px/);
+});

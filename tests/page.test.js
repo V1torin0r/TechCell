@@ -5,6 +5,8 @@ import { buildWhatsAppUrl, buildPhoneUrl } from "../assets/js/contact.js";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
+const HANDSHAKE = "Olá! Vim pelo site da TechCell. Modelo: ___. Problema: ___. Posso mandar uma foto.";
+
 test("page declares pt-BR", () => assert.match(html, /<html[^>]*lang="pt-BR"/));
 
 test("title targets local search", () => {
@@ -89,8 +91,27 @@ test("JS-active class is set before render", () => {
 test("every WhatsApp href matches the builder output", () => {
   const hrefs = html.match(/href="https:\/\/wa\.me\/[^"]+"/g) ?? [];
   assert.ok(hrefs.length > 0);
-  const expected = buildWhatsAppUrl("Olá! Vim pelo site da TechCell. Preciso de ajuda.");
+  const expected = buildWhatsAppUrl(HANDSHAKE);
   for (const h of hrefs) assert.equal(h.slice(6, -1), expected);
+});
+
+test("WhatsApp prefill asks for the model, the problem and a photo", () => {
+  const hrefs = html.match(/href="https:\/\/wa\.me\/[^"]+"/g) ?? [];
+  assert.ok(hrefs.length >= 4, "expected the sticky mobile CTA to add a fourth WhatsApp link");
+  for (const h of hrefs) {
+    const text = decodeURIComponent(new URL(h.slice(6, -1)).searchParams.get("text") ?? "");
+    assert.match(text, /modelo/i);
+    assert.match(text, /problema/i);
+    assert.match(text, /foto/i);
+  }
+});
+
+test("sticky mobile CTA uses the same WhatsApp handshake", () => {
+  const bar = html.match(/<div class="mobile-cta"[\s\S]*?<\/div>/);
+  assert.ok(bar, "missing sticky mobile CTA");
+  const href = bar[0].match(/href="(https:\/\/wa\.me\/[^"]+)"/);
+  assert.ok(href, "sticky CTA has no WhatsApp link");
+  assert.equal(href[1], buildWhatsAppUrl(HANDSHAKE));
 });
 
 test("every phone href matches the builder output", () => {
@@ -110,4 +131,11 @@ test("service copy matches the reference list", () => {
   assert.ok(html.includes("botões físicos e flex"));
   assert.ok(html.includes("backup e transferência de dados"));
   assert.ok(html.includes("microssoldagem"));
+});
+
+test("navigation stays usable when JavaScript is disabled", () => {
+  const noscript = html.match(/<noscript>([\s\S]*?)<\/noscript>/);
+  assert.ok(noscript, "missing noscript fallback");
+  assert.match(noscript[1], /\.site-nav\s*\{[^}]*display:\s*flex/);
+  assert.match(noscript[1], /\.nav-toggle\s*\{[^}]*display:\s*none/);
 });

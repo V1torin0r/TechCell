@@ -6,7 +6,32 @@ export function initNavToggle() {
   button.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("is-open");
     button.setAttribute("aria-expanded", String(isOpen));
+    button.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
   });
+
+  nav.addEventListener("click", (event) => {
+    if (!event.target.closest?.("a")) return;
+    nav.classList.remove("is-open");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Abrir menu");
+  });
+}
+
+export function initTicket() {
+  const ticket = document.querySelector(".os-ticket");
+  const link = document.querySelector(".os-submit");
+  const model = document.querySelector("#os-model");
+  const problem = document.querySelector("#os-problem");
+  if (!ticket || !link || !model || !problem) return;
+
+  const updateLink = () => {
+    const device = model.value.trim() || "___";
+    const fault = problem.value.trim() || "___";
+    const message = `Olá! Vim pelo site da TechCell. Modelo: ${device}. Problema: ${fault}. Posso mandar uma foto.`;
+    link.href = `https://wa.me/5591993455018?text=${encodeURIComponent(message)}`;
+  };
+
+  ticket.addEventListener("input", updateLink);
 }
 
 export function initReveal() {
@@ -32,6 +57,7 @@ export function initReveal() {
 
 function start() {
   initNavToggle();
+  initTicket();
   initReveal();
 }
 
