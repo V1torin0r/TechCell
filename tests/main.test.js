@@ -43,3 +43,42 @@ test("nav toggle updates its accessible label on open and close", async () => {
     else globalThis.document = previous;
   }
 });
+
+test("choosing a nav link closes the menu and resets its label", async () => {
+  const previous = globalThis.document;
+  const makeEl = () => {
+    let open = false;
+    return {
+      handlers: {},
+      attrs: {},
+      addEventListener(type, fn) { this.handlers[type] = fn; },
+      setAttribute(name, value) { this.attrs[name] = value; },
+      classList: {
+        toggle() { open = !open; return open; },
+        remove() { open = false; },
+        contains() { return open; },
+      },
+    };
+  };
+  const button = makeEl();
+  const nav = makeEl();
+  globalThis.document = {
+    readyState: "complete",
+    querySelector(selector) { return selector === ".nav-toggle" ? button : nav; },
+    querySelectorAll() { return []; },
+  };
+  try {
+    const { initNavToggle } = await import("../assets/js/main.js");
+    initNavToggle();
+    button.handlers.click();
+    assert.equal(button.attrs["aria-expanded"], "true");
+    assert.ok(nav.handlers.click, "nav links are not handled");
+    nav.handlers.click({ target: { closest: () => ({}) } });
+    assert.equal(nav.classList.contains(), false);
+    assert.equal(button.attrs["aria-expanded"], "false");
+    assert.equal(button.attrs["aria-label"], "Abrir menu");
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+});

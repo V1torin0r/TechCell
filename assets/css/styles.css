@@ -46,6 +46,14 @@ a {
   color: inherit;
 }
 
+.site-nav a,
+.contact-item a,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 h1, h2, h3 {
   line-height: 1.15;
   margin: 0 0 0.6em;

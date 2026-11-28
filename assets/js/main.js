@@ -8,6 +8,13 @@ export function initNavToggle() {
     button.setAttribute("aria-expanded", String(isOpen));
     button.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
   });
+
+  nav.addEventListener("click", (event) => {
+    if (!event.target.closest?.("a")) return;
+    nav.classList.remove("is-open");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Abrir menu");
+  });
 }
 
 export function initReveal() {

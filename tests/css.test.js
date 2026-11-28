@@ -85,3 +85,9 @@ test("the lead role owns its line height so mobile inheritance cannot tighten it
   assert.ok(lead, "missing .hero-lead");
   assert.match(lead[0], /line-height:\s*1\.5/);
 });
+
+test("every inline link meets the 44px touch target floor", () => {
+  const rule = css.match(/\.site-nav a,\s*\.contact-item a,\s*\.site-footer a\s*\{([^}]*)\}/);
+  assert.ok(rule, "missing shared inline-link target rule");
+  assert.match(rule[1], /min-height:\s*44px/);
+});
