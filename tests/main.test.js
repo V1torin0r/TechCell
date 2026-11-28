@@ -9,3 +9,37 @@ test("reveal uses IntersectionObserver", () => assert.match(js, /IntersectionObs
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 test("page elements opt into reveal", () => assert.match(html, /class="[^"]*reveal/));
+
+test("nav toggle updates its accessible label on open and close", async () => {
+  const previous = globalThis.document;
+  const makeEl = () => {
+    let open = false;
+    return {
+      handlers: {},
+      attrs: {},
+      addEventListener(type, fn) { this.handlers[type] = fn; },
+      setAttribute(name, value) { this.attrs[name] = value; },
+      classList: { toggle() { open = !open; return open; } },
+    };
+  };
+  const button = makeEl();
+  const nav = makeEl();
+  globalThis.document = {
+    readyState: "complete",
+    querySelector(selector) { return selector === ".nav-toggle" ? button : nav; },
+    querySelectorAll() { return []; },
+  };
+  try {
+    const { initNavToggle } = await import("../assets/js/main.js");
+    initNavToggle();
+    button.handlers.click();
+    assert.equal(button.attrs["aria-expanded"], "true");
+    assert.equal(button.attrs["aria-label"], "Fechar menu");
+    button.handlers.click();
+    assert.equal(button.attrs["aria-expanded"], "false");
+    assert.equal(button.attrs["aria-label"], "Abrir menu");
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+});

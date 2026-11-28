@@ -35,6 +35,16 @@ typography:
     fontSize: "0.9rem"
     fontWeight: 400
     lineHeight: 1.5
+  quote:
+    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  compactBody:
+    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
   sm: "6px"
   md: "10px"
@@ -76,6 +86,11 @@ components:
     textColor: "{colors.paper-white}"
     rounded: "{rounded.md}"
     padding: "18px"
+  sticky-cta:
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.workshop-ink}"
+    padding: "8px 16px"
+    height: "63px"
 ---
 
 # Design System: TechCell
@@ -133,12 +148,15 @@ A two-tone system with two grays for quiet text and one off-white for section se
 
 ### Hierarchy
 
-- **Display** (700, `clamp(2rem, 7vw, 3.4rem)`, 1.15): the hero `h1` only — the one place the page shouts.
-- **Headline** (700, browser default ≈1.5rem, 1.15): section `h2`. No explicit size is set; this is the weakest link in the scale and the first thing to fix if the hierarchy feels flat.
-- **Title** (700, browser default ≈1.17rem, 1.15): card and contact-item `h3`.
-- **Body** (400, 1rem, 1.5): all prose. Drops to 15px below 640px. Hero lead is 1.1rem and capped at 34rem.
-- **Label** (700, 0.8rem, 1.5, letter-spacing 0.08em, uppercase): the eyebrow above the `h1`, the only uppercase element on the page.
-- **Small** (400, 0.9rem, 1.5): testimonial attribution.
+- **Display** (700, `clamp(2rem, 7vw, 3.4rem)` via `--size-display`, 1.15): the hero `h1` only — the one place the page shouts.
+- **Headline** (700, 1.5rem via `--size-headline`, 1.15): section `h2`. The size is authored, not inherited from the user agent.
+- **Title** (700, 1.17rem via `--size-title`, 1.15): card and contact-item `h3` — a clear step below the headline.
+- **Body** (400, 1rem via `--size-body`, 1.5): all prose. Drops to 15px (`--size-body-compact`) below 640px. Hero lead is 1.1rem and capped at 34rem.
+- **Label** (700, 0.8rem via `--size-label`, 1.5, letter-spacing 0.08em, uppercase): the eyebrow above the `h1`, the only uppercase element on the page.
+- **Quote** (400, 1.05rem via `--size-quote`, 1.5): testimonial copy, one step above body.
+- **Small** (400, 0.9rem via `--size-small`, 1.5): testimonial attribution.
+
+Every role is a custom property on `:root`; no text size on the page depends on a browser default. The single system stack and the 400/600/700 weights are unchanged.
 
 ### Named Rules
 
@@ -150,7 +168,7 @@ A two-tone system with two grays for quiet text and one off-white for section se
 
 A single-column mobile flow that becomes a two- or three-column grid at 768px. Sections are the unit of rhythm: `3.5rem` vertical, `1.25rem` horizontal on desktop; `2.75rem` and `1rem` below 640px. Content grids cap at **70rem** and center; prose caps at **46rem** (section headings) and **34rem** (hero lead). The hero is a two-column split at 768px (`1.2fr 0.8fr`, min-height 60vh) with the graphic on the right.
 
-Breakpoints are behavioral, not tokenized: **640px** tightens spacing and body type; **768px** reveals the horizontal nav, hides the menu toggle, shows the header CTA, and switches the grids to 2 columns (trust) and 3 columns (services, testimonials, contact). Anchored sections reserve `5rem` of scroll margin under the sticky header.
+Breakpoints are behavioral, not tokenized: **640px** tightens spacing and body type; **768px** reveals the horizontal nav, hides the menu toggle and the sticky CTA, shows the header CTA, and switches the grids to 2 columns (trust) and 3 columns (services, testimonials, contact). Anchored sections reserve `5rem` of scroll margin under the sticky header; below 768px the page reserves `5rem` of bottom padding so the sticky CTA never covers content.
 
 ### Named Rules
 
@@ -202,6 +220,10 @@ Tactile and firm: solid fills, bold labels, 6px corners, a 1px lift on hover.
 
 A white sticky bar with a 3px lime bottom border, the logo at 44px height on the left, links at weight 600, and the primary CTA on the right. Below 768px the links collapse into a full-width vertical list toggled by a 44px bordered "Menu" button; the CTA is hidden from the bar (it still exists in the hero and contact). Link hover shifts to graphite; the current section is not marked.
 
+### Sticky Mobile CTA
+
+A flat white bar fixed to the bottom of the viewport below 768px: one 3px lime top edge and one full-width primary button (max 22rem, 44px tall), with no shadow and no second accent. It carries the same WhatsApp handshake as every other CTA, so the action stays reachable after the hero scrolls away. The page reserves 5rem of bottom padding at the same width so the bar never covers the footer; the bar's own padding uses `env(safe-area-inset-bottom)` for phones with a home indicator. At 768px and up it is `display: none` — the header CTA takes over.
+
 ### Trust Item (signature)
 
 A translucent white card (6% opacity) on the ink band, 10px radius, 18px padding, with a 4px lime bar on the left. The fact is a bold `strong` on its own line; the explanation sits under it in `#D9D9D9`. This is the page's most distinctive pattern: a claim and its proof in one block, marked by an edge rather than an icon.
@@ -225,6 +247,8 @@ Centered, capped at 46rem, `h2` plus a graphite subtitle, with 2rem of space bel
 - **Do** let the 1px hairline and one 3–4px accent bar define a container.
 - **Do** keep text on lime as ink (`#0C1014`); lime text on white fails AA.
 - **Do** mark any stand-in content (hero graphic, testimonials) as a placeholder in the code.
+- **Do** keep the WhatsApp action within reach on phones: one sticky bar below 768px, hidden above it, with the page reserving room for it.
+- **Do** author every type size as a `--size-*` token; a role inherited from the browser is a gap in the scale.
 
 ### Don't:
 

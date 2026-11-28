@@ -46,7 +46,9 @@
       "lead": { "displayName": "Lead", "purpose": "Hero supporting paragraph, capped at 34rem." },
       "body": { "displayName": "Body", "purpose": "All prose; drops to 15px below 640px." },
       "label": { "displayName": "Label", "purpose": "Uppercase eyebrow above the h1; the only uppercase element." },
-      "small": { "displayName": "Small", "purpose": "Testimonial attribution." }
+      "small": { "displayName": "Small", "purpose": "Testimonial attribution." },
+      "quote": { "displayName": "Quote", "purpose": "Testimonial copy, one step above body (1.05rem)." },
+      "compactBody": { "displayName": "Compact Body", "purpose": "Body copy below 640px (15px)." }
     },
     "shadows": [
       {
@@ -125,6 +127,14 @@
       "description": "Centered h2 plus graphite subtitle, capped at 46rem; the page's rhythm marker.",
       "html": "<div class=\"ds-section-heading\"><h2>O que a TechCell conserta</h2><p>Android e iPhone, com atenção a cada detalhe do aparelho.</p></div>",
       "css": ".ds-section-heading { max-width: 46rem; margin: 0 auto 2rem; text-align: center; font-family: \"Segoe UI\", Roboto, Arial, sans-serif; color: var(--color-ink, #0C1014); } .ds-section-heading h2 { margin: 0 0 0.6em; font-size: 1.5rem; font-weight: 700; line-height: 1.15; } .ds-section-heading p { margin: 0; color: var(--color-gray, #666666); font-size: 16px; line-height: 1.5; }"
+    },
+    {
+      "name": "Sticky Mobile CTA",
+      "kind": "nav",
+      "refersTo": "sticky-cta",
+      "description": "Flat white bar fixed below 768px with a 3px lime top edge and one full-width primary button. Body reserves 5rem so it never covers content.",
+      "html": "<div class=\"ds-mobile-cta\"><a class=\"ds-btn ds-btn-primary\" href=\"#\">Falar no WhatsApp</a></div>",
+      "css": ".ds-mobile-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--color-white, #FFFFFF); border-top: 3px solid var(--color-green, #75DD02); } .ds-mobile-cta .ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; max-width: 22rem; padding: 12px 20px; border: 0; border-radius: 6px; background: var(--color-green, #75DD02); color: var(--color-ink, #0C1014); font-family: \"Segoe UI\", Roboto, Arial, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.5; text-decoration: none; transition: transform 120ms ease, filter 120ms ease; } .ds-mobile-cta .ds-btn:hover { transform: translateY(-1px); filter: brightness(0.95); } .ds-mobile-cta .ds-btn:focus-visible { outline: 3px solid var(--color-ink, #0C1014); outline-offset: 3px; } @media (min-width: 768px) { .ds-mobile-cta { display: none; } }"
     }
   ],
   "narrative": {
@@ -187,7 +197,9 @@
       "Do keep the radius split: 6px controls, 10px surfaces, 16px hero art.",
       "Do let the 1px hairline and one 3–4px accent bar define a container.",
       "Do keep text on lime as ink (#0C1014); lime text on white fails AA.",
-      "Do mark any stand-in content (hero graphic, testimonials) as a placeholder in the code."
+      "Do mark any stand-in content (hero graphic, testimonials) as a placeholder in the code.",
+      "Do keep the WhatsApp action within reach on phones: one sticky bar below 768px, hidden above it, with the page reserving room for it.",
+      "Do author every type size as a `--size-*` token; a role inherited from the browser is a gap in the scale."
     ],
     "donts": [
       "Don't introduce the generic repair-shop template look: corporate blue, stock icons, purple gradients, 3D illustrations.",

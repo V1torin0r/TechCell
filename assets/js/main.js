@@ -6,6 +6,7 @@ export function initNavToggle() {
   button.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("is-open");
     button.setAttribute("aria-expanded", String(isOpen));
+    button.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
   });
 }
 
