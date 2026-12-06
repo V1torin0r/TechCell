@@ -20,7 +20,7 @@ The broadest repair portfolio available from one local shop: six real service fr
 
 ## Operating Context
 
-- Physical shop at R. Olímpio Rodrigues, 943 - Barcarena, PA - CEP 68445-000; walk-in and WhatsApp service, Monday to Saturday, 8h–18h.
+- Physical shop at Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212; walk-in and WhatsApp service, Monday to Saturday, 8h–18h.
 - One official attendance number, used for both WhatsApp and calls: (91) 99345-5018. The number printed in the logo art, (91) 98524-2860, is not an attendance number and must never become a clickable contact.
 - Free diagnosis and quote before the customer authorizes a repair; service guarantee (no term was specified — do not invent one).
 - Payment by cash, Pix, debit and credit cards.
@@ -33,14 +33,14 @@ The broadest repair portfolio available from one local shop: six real service fr
 
 - Static HTML5 + CSS3 + vanilla ES modules. No framework, bundler, CDN, backend, database, or runtime npm dependency; no build step.
 - Language is pt-BR and all customer-facing copy is in Portuguese.
-- Contact actions are real links: WhatsApp via `https://wa.me/5591993455018` and calls via `tel:+5591993455018`; the page must keep working without JavaScript.
-- Local SEO is a product capability: localized title/meta, `lang="pt-BR"`, and `AutoRepair` JSON-LD with name, address, telephone, and opening hours.
+- Contact actions are real links: WhatsApp via `https://wa.me/5591993455018` and calls via `tel:+5591993455018`; the page must keep working without JavaScript. With JavaScript, every WhatsApp CTA shares one composed message from the ticket fields and blocks an empty send rather than opening a blank template.
+- Local SEO is a product capability: localized title/meta, `lang="pt-BR"`, and `ElectronicsStore` JSON-LD with name, image, address, telephone, opening hours, `areaServed` for Barcarena, and Instagram `sameAs`. The schema `url` waits for the client's domain decision.
 - Mobile-first layout must hold at 360px with no horizontal scroll and touch targets of at least 44px.
 - The six service categories, the trust facts, and the address/hours/phone values are fixed facts and must appear verbatim; see `docs/superpowers/plans/2026-11-22-techcell-landing-page.md`.
 - Not an e-commerce store: accessories are presented as part of the service, with no cart or checkout.
 - No map embed and no Google reviews, because no Google Business Profile exists.
 - No invented photography: the identity comes from the logo, typography, and icons.
-- The three testimonials currently on the page are illustrative placeholders, explicitly marked in the HTML and README. They are not real customer statements and must be replaced with authorized real quotes before publishing.
+- Customer quotes must never be published without authorization. The former illustrative testimonials were replaced by a verifiable proof ledger (real address, hours, phone, 3+ years, Instagram); only authorized real quotes may be added later.
 - Tests run with Node's built-in runner (`npm test`), with no installs; they assert the factual strings, contact links, palette, contrast, responsive layout, and basic accessibility.
 
 ## Brand Commitments
@@ -55,7 +55,7 @@ The broadest repair portfolio available from one local shop: six real service fr
 
 Real, client-confirmed facts usable in copy:
 
-- Address: R. Olímpio Rodrigues, 943 - Barcarena, PA - CEP 68445-000
+- Address: Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212
 - Hours: Segunda a sábado, 8h às 18h
 - Official phone/WhatsApp: (91) 99345-5018
 - Instagram profile: https://www.instagram.com/techcell_ofc1/

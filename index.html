@@ -5,26 +5,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Assistência de Celular em Barcarena | TechCell</title>
-  <meta name="description" content="TechCell: assistência técnica de celulares em Barcarena. Troca de tela, bateria, reparo de placa e mais. Orçamento gratuito, garantia e preço justo.">
+  <meta name="description" content="TechCell: assistência técnica de celulares em Barcarena. Troca de tela, bateria, reparo de placa e mais. Orçamento e diagnóstico gratuitos, garantia e preço justo.">
   <meta property="og:title" content="Assistência de Celular em Barcarena | TechCell">
   <meta property="og:description" content="Assistência técnica de celulares em Barcarena. Orçamento e diagnóstico gratuitos, garantia e preço justo.">
   <meta name="keywords" content="assistência de celular em Barcarena, assistência técnica Barcarena, TechCell, reparo de celular Barcarena">
+  <!-- "url" entra quando o domínio for decidido pelo cliente; "image" usa o logo já publicado no site. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "AutoRepair",
+    "@type": "ElectronicsStore",
     "name": "TechCell",
     "description": "Manutenção técnica em celulares",
+    "image": "assets/img/logo-techcell.png",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "R. Olímpio Rodrigues, 943",
+      "streetAddress": "Jerônimo Pimentel, 1215",
       "addressLocality": "Barcarena",
       "addressRegion": "PA",
-      "postalCode": "68445-000",
+      "postalCode": "67400-212",
       "addressCountry": "BR"
     },
     "telephone": "+5591993455018",
-    "openingHours": "Mo-Sa 08:00-18:00"
+    "openingHours": "Mo-Sa 08:00-18:00",
+    "areaServed": {
+      "@type": "City",
+      "name": "Barcarena",
+      "addressRegion": "PA",
+      "addressCountry": "BR"
+    },
+    "sameAs": ["https://www.instagram.com/techcell_ofc1/"]
   }
   </script>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
@@ -43,51 +52,90 @@
 
   <header class="site-header">
     <a class="brand" href="#inicio">
-      <img src="assets/img/logo-techcell.png" alt="Logo da TechCell — manutenção técnica em celulares" width="220" height="221">
+      <span class="brand-chip"><img src="assets/img/logo-techcell.png" alt="Logo da TechCell — manutenção técnica em celulares" width="220" height="221"></span>
+      <span class="brand-wordmark">
+        <strong>TechCell</strong>
+        <small>Manutenção técnica em celulares</small>
+      </span>
     </a>
+    <p class="header-status"><span class="status-dot" aria-hidden="true"></span>Seg–Sáb · 8h às 18h</p>
     <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">Menu</button>
     <nav class="site-nav" aria-label="Navegação principal">
       <a href="#inicio">Início</a>
       <a href="#confianca">Confiança</a>
       <a href="#servicos">Serviços</a>
       <a href="#produtos">Produtos</a>
-      <a href="#depoimentos">Depoimentos</a>
+      <a href="#prova">Prova</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-primary header-cta" href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Falar no WhatsApp</a>
+    <a class="btn btn-primary header-cta" data-wa-cta href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Falar no WhatsApp</a>
   </header>
+
+  <div class="ticker" aria-hidden="true">
+    <span class="ticker-tag">Na banca</span>
+    <div class="ticker-window">
+      <div class="ticker-track">
+        <span>Diagnóstico e orçamento grátis ·</span><span>Troca de tela ·</span><span>Bateria e carga ·</span><span>Placa-mãe ·</span><span>Áudio, câmera e sensores ·</span><span>Software ·</span><span>Presencial e WhatsApp ·</span>
+        <span>Diagnóstico e orçamento grátis ·</span><span>Troca de tela ·</span><span>Bateria e carga ·</span><span>Placa-mãe ·</span><span>Áudio, câmera e sensores ·</span><span>Software ·</span><span>Presencial e WhatsApp ·</span>
+      </div>
+    </div>
+  </div>
 
   <main>
     <section id="inicio" class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1>Assistência de celular em Barcarena</h1>
+          <h1>Assistência de celular em <span class="lit">Barcarena</span></h1>
           <p class="hero-lead">A TechCell resolve o problema do seu celular sem enrolação, com preço justo. Atendimento presencial e pelo WhatsApp, de segunda a sábado.</p>
+          <p class="hero-meta"><span>06 senhas</span><span>uma banca</span><span>3+ anos em Barcarena</span></p>
         </div>
 
-        <div class="os-ticket reveal" aria-labelledby="os-ticket-title">
-          <p class="os-kicker" id="os-ticket-title">Ordem de serviço — abertura</p>
+        <div class="os-ticket reveal" role="region" aria-labelledby="os-ticket-title">
+          <div class="os-head">
+            <p class="os-kicker" id="os-ticket-title">Sua senha · abertura</p>
+            <span class="os-live"><span class="status-dot" aria-hidden="true"></span><span id="os-live-text">Aguardando</span></span>
+          </div>
           <div class="os-fields">
             <div class="os-field">
               <label for="os-model">Modelo do celular</label>
-              <input id="os-model" name="modelo" type="text" autocomplete="off" placeholder="Ex.: iPhone 12">
+              <input id="os-model" name="modelo" type="text" autocomplete="off" maxlength="120" aria-describedby="os-error" placeholder="Ex.: iPhone 12">
             </div>
             <div class="os-field">
               <label for="os-problem">O que aconteceu</label>
-              <input id="os-problem" name="problema" type="text" autocomplete="off" placeholder="Ex.: tela quebrada">
+              <input id="os-problem" name="problema" type="text" autocomplete="off" maxlength="300" aria-describedby="os-error" placeholder="Ex.: tela quebrada">
             </div>
           </div>
-          <p class="os-hint">Conte o modelo e o problema na mensagem. O WhatsApp abre com o texto pronto.</p>
-          <a class="btn btn-primary os-submit" href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Abrir ticket no WhatsApp</a>
+          <p class="os-error" id="os-error" role="alert" hidden>Preencha o modelo ou o problema. Assim a TechCell já responde com o orçamento certo.</p>
+          <p class="os-preview" id="os-preview" hidden>
+            <span class="os-preview-label">Mensagem que será enviada</span>
+            <span class="os-preview-text" id="os-preview-text"></span>
+          </p>
+          <p class="os-hint">Sem JavaScript, escreva o modelo e o problema na mensagem do WhatsApp antes de enviar.</p>
+          <a class="btn btn-primary os-submit" data-wa-cta data-wa-ticket href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Abrir senha no WhatsApp <span class="btn-arrow" aria-hidden="true"></span></a>
+          <a class="os-call" href="tel:+5591993455018">Prefere ligar? (91) 99345-5018</a>
           <p class="os-note">Diagnóstico e orçamento gratuitos. Você autoriza o reparo só depois de saber o que será feito e quanto custa.</p>
         </div>
 
-        <p class="queue-label">Exemplos de ordens que chegam na banca</p>
-        <ul class="hero-queue" aria-label="Exemplos de ordens de serviço">
-          <li><span class="queue-no">01</span><span>Tela trincada</span><span class="queue-state">Em análise</span></li>
-          <li><span class="queue-no">02</span><span>Não carrega</span><span class="queue-state">Em análise</span></li>
-          <li><span class="queue-no">03</span><span>Não liga</span><span class="queue-state">Em análise</span></li>
-        </ul>
+        <section class="hero-senhas" aria-labelledby="hero-senhas-title">
+          <p class="queue-label" id="hero-senhas-title">Senhas na banca</p>
+          <ol class="hero-senhas-list">
+            <li><span>01</span>Tela e estética</li>
+            <li><span>02</span>Energia e carregamento</li>
+            <li><span>03</span>Áudio, câmera e sensores</li>
+            <li><span>04</span>Placa-mãe</li>
+            <li><span>05</span>Software</li>
+            <li><span>06</span>Complementares e preventivos</li>
+          </ol>
+        </section>
+
+        <div class="hero-queue-wrap">
+          <p class="queue-label">O que chega na banca</p>
+          <ol class="hero-queue" aria-label="Exemplos de problemas atendidos">
+            <li><span class="queue-no">01</span><span>Tela trincada</span></li>
+            <li><span class="queue-no">02</span><span>Não carrega</span></li>
+            <li><span class="queue-no">03</span><span>Não liga</span></li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -111,46 +159,43 @@
             <h2>O que a TechCell conserta</h2>
             <p>Android e iPhone, com atenção a cada detalhe do aparelho. Seis frentes de serviço em uma mesma banca.</p>
           </div>
-          <p class="board-count">06 serviços</p>
+          <p class="board-count">06 senhas · uma banca</p>
         </div>
-        <ol class="services-grid">
-          <li class="service-card">
-            <span class="ticket-no" aria-hidden="true">01</span>
-            <h3>Tela e estética</h3>
-            <p>Troca de tela, troca apenas do vidro, tampa traseira e carcaça.</p>
-            <span class="ticket-state">Atendimento aberto</span>
-          </li>
-          <li class="service-card">
-            <span class="ticket-no" aria-hidden="true">02</span>
-            <h3>Energia e carregamento</h3>
-            <p>Troca de bateria, reparo do conector de carga e carregamento por indução.</p>
-            <span class="ticket-state">Atendimento aberto</span>
-          </li>
-          <li class="service-card">
-            <span class="ticket-no" aria-hidden="true">03</span>
-            <h3>Áudio, câmera e sensores</h3>
-            <p>Câmeras e lentes, alto-falantes e microfones, botões físicos e flex, biometria.</p>
-            <span class="ticket-state">Atendimento aberto</span>
-          </li>
-          <li class="service-card">
-            <span class="ticket-no" aria-hidden="true">04</span>
-            <h3>Placa-mãe</h3>
-            <p>Desoxidação por líquidos e microssoldagem para aparelhos que não ligam.</p>
-            <span class="ticket-state">Atendimento aberto</span>
-          </li>
-          <li class="service-card">
-            <span class="ticket-no" aria-hidden="true">05</span>
-            <h3>Software</h3>
-            <p>Atualização e reinstalação do sistema, remoção de vírus e backup e transferência de dados.</p>
-            <span class="ticket-state">Atendimento aberto</span>
-          </li>
-          <li class="service-card">
-            <span class="ticket-no" aria-hidden="true">06</span>
-            <h3>Complementares e preventivos</h3>
-            <p>Limpeza interna e externa, aplicação de películas e laudo técnico.</p>
-            <span class="ticket-state">Atendimento aberto</span>
-          </li>
-        </ol>
+        <div class="senha-board">
+          <span class="senha-rail" aria-hidden="true"></span>
+          <ol class="senha-list">
+            <li class="service-card">
+              <span class="ticket-no" aria-hidden="true">01</span>
+              <div class="senha-body"><h3>Tela e estética</h3><p>Troca de tela, troca apenas do vidro, tampa traseira e carcaça.</p></div>
+              <span class="senha-chevron" aria-hidden="true"></span>
+            </li>
+            <li class="service-card">
+              <span class="ticket-no" aria-hidden="true">02</span>
+              <div class="senha-body"><h3>Energia e carregamento</h3><p>Troca de bateria, reparo do conector de carga e carregamento por indução.</p></div>
+              <span class="senha-chevron" aria-hidden="true"></span>
+            </li>
+            <li class="service-card">
+              <span class="ticket-no" aria-hidden="true">03</span>
+              <div class="senha-body"><h3>Áudio, câmera e sensores</h3><p>Câmeras e lentes, alto-falantes e microfones, botões físicos e flex, biometria.</p></div>
+              <span class="senha-chevron" aria-hidden="true"></span>
+            </li>
+            <li class="service-card">
+              <span class="ticket-no" aria-hidden="true">04</span>
+              <div class="senha-body"><h3>Placa-mãe</h3><p>Desoxidação por líquidos e microssoldagem para aparelhos que não ligam.</p></div>
+              <span class="senha-chevron" aria-hidden="true"></span>
+            </li>
+            <li class="service-card">
+              <span class="ticket-no" aria-hidden="true">05</span>
+              <div class="senha-body"><h3>Software</h3><p>Atualização e reinstalação do sistema, remoção de vírus e backup e transferência de dados.</p></div>
+              <span class="senha-chevron" aria-hidden="true"></span>
+            </li>
+            <li class="service-card">
+              <span class="ticket-no" aria-hidden="true">06</span>
+              <div class="senha-body"><h3>Complementares e preventivos</h3><p>Limpeza interna e externa, aplicação de películas e laudo técnico.</p></div>
+              <span class="senha-chevron" aria-hidden="true"></span>
+            </li>
+          </ol>
+        </div>
         <p class="board-foot">Não viu o seu problema? Mande uma mensagem — a gente orienta antes de qualquer reparo.</p>
       </div>
     </section>
@@ -167,32 +212,38 @@
           <li>Carregadores homologados</li>
           <li>Películas</li>
         </ul>
-        <a class="text-link" href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Perguntar sobre acessórios</a>
+        <a class="text-link" data-wa-cta href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Perguntar sobre acessórios</a>
       </div>
     </section>
 
-    <section id="depoimentos" class="testimonials">
-      <div class="section-heading reveal">
-        <h2>O que dizem os clientes</h2>
-        <p>Exemplos ilustrativos — substituir por falas reais autorizadas antes da publicação.</p>
+    <section id="prova" class="proof">
+      <div class="section-heading">
+        <h2>Prova que dá para conferir</h2>
+        <p>Nada de depoimento inventado. São os dados da banca: confira antes de mandar seu aparelho.</p>
       </div>
-      <div class="testimonials-grid">
-        <!-- PLACEHOLDER: depoimento ilustrativo — substituir por fala real antes de publicar -->
-        <blockquote>
-          <p>"Levei meu celular com a tela quebrada e resolveram rápido, sem complicação. Ainda me explicaram tudo antes de começar."</p>
-          <footer>— Cliente, Barcarena</footer>
-        </blockquote>
-        <!-- PLACEHOLDER: depoimento ilustrativo — substituir por fala real antes de publicar -->
-        <blockquote>
-          <p>"Fiz orçamento gratuito, o preço foi justo e o serviço ficou pronto no prazo. Voltei para trocar a bateria do outro aparelho."</p>
-          <footer>— Cliente, Barcarena</footer>
-        </blockquote>
-        <!-- PLACEHOLDER: depoimento ilustrativo — substituir por fala real antes de publicar -->
-        <blockquote>
-          <p>"Atendimento pelo WhatsApp muito ágil. Me senti seguro desde a primeira mensagem."</p>
-          <footer>— Cliente, Barcarena</footer>
-        </blockquote>
-      </div>
+      <dl class="proof-ledger">
+        <div>
+          <dt>Onde fica</dt>
+          <dd>Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212<br>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Jer%C3%B4nimo+Pimentel,+1215,+Barcarena,+PA" target="_blank" rel="noopener noreferrer">Como chegar</a></dd>
+        </div>
+        <div>
+          <dt>Quando atende</dt>
+          <dd>Segunda a sábado, 8h às 18h</dd>
+        </div>
+        <div>
+          <dt>Quem atende</dt>
+          <dd>(91) 99345-5018 — presencial e WhatsApp</dd>
+        </div>
+        <div>
+          <dt>Há quanto tempo</dt>
+          <dd>Mais de 3 anos em Barcarena</dd>
+        </div>
+        <div>
+          <dt>Onde ver</dt>
+          <dd><a href="https://www.instagram.com/techcell_ofc1/" target="_blank" rel="noopener noreferrer">@techcell_ofc1 no Instagram</a></dd>
+        </div>
+      </dl>
     </section>
 
     <section id="contato" class="contact">
@@ -204,8 +255,8 @@
         <div class="contact-grid">
           <div class="contact-item">
             <h3>Endereço</h3>
-            <p>R. Olímpio Rodrigues, 943 - Barcarena, PA - CEP 68445-000</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=R.+Olímpio+Rodrigues,+943,+Barcarena,+PA" target="_blank" rel="noopener noreferrer">Como chegar</a>
+            <p>Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Jer%C3%B4nimo+Pimentel,+1215,+Barcarena,+PA" target="_blank" rel="noopener noreferrer">Como chegar</a>
           </div>
           <div class="contact-item">
             <h3>Horário</h3>
@@ -214,7 +265,7 @@
           <div class="contact-item">
             <h3>Contato</h3>
             <p>Atendimento presencial e pelo WhatsApp no número (91) 99345-5018.</p>
-            <a class="btn btn-primary" href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Falar no WhatsApp</a>
+            <a class="btn btn-primary" data-wa-cta href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Falar no WhatsApp</a>
             <a class="btn btn-secondary" href="tel:+5591993455018">Ligar para (91) 99345-5018</a>
           </div>
         </div>
@@ -228,8 +279,10 @@
     <a href="#inicio">Voltar ao topo</a>
   </footer>
 
+  <p class="cta-status" id="cta-status" role="status" aria-live="polite" hidden></p>
+
   <div class="mobile-cta">
-    <a class="btn btn-primary" href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Falar no WhatsApp</a>
+    <a class="btn btn-ink" data-wa-cta href="https://wa.me/5591993455018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TechCell.%20Modelo%3A%20___.%20Problema%3A%20___.%20Posso%20mandar%20uma%20foto.">Falar no WhatsApp</a>
   </div>
 
   <script type="module" src="assets/js/main.js"></script>

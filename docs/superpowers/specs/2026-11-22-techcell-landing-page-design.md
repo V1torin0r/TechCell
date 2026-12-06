@@ -48,7 +48,7 @@ Quem está com o celular com problema e chega por:
 
 - Nome: TechCell
 - Tagline da logo: Manutenção técnica em celulares
-- Endereço: R. Olímpio Rodrigues, 943 - Barcarena, PA - CEP 68445-000
+- Endereço: Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212
 - Horário: Segunda a sábado, 8h às 18h
 - **Número oficial de atendimento (único): (91) 99345-5018** — WhatsApp e ligação. O `(91) 98524-2860` da arte da logo não é número de atendimento e não ganha botão cliqueável.
 - Atende: Android e iPhone (a logo mostra ambos)
