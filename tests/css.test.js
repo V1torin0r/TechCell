@@ -62,7 +62,7 @@ test("blocked CTA feedback shows in place above the sticky bar", () => {
 
 test("every type role is a token and headings use the headline and title steps", () => {
   for (const [name, value] of Object.entries({
-    display: "clamp(2rem, 7vw, 3.4rem)",
+    display: "clamp(2.25rem, 8vw, 4.5rem)",
     headline: "1.5rem",
     title: "1.17rem",
     lead: "1.1rem",
@@ -125,4 +125,19 @@ test("verifiable proof uses a ruled ledger, not a row of testimonial cards", () 
   assert.match(css, /\.proof-ledger\s*\{[^}]*border-top:\s*1px solid/);
   assert.match(css, /\.proof-ledger\s*>\s*div\s*\{[^}]*border-bottom:\s*1px solid/);
   assert.ok(!css.includes(".testimonials"));
+});
+
+test("display uses the brand scale", () => {
+  assert.ok(css.includes("--size-display: clamp(2.25rem, 8vw, 4.5rem)"));
+});
+
+test("the measure rail replaces the marquee", () => {
+  assert.match(css, /\.measure-rail\s*\{/);
+  assert.doesNotMatch(css, /board-ticker/);
+  assert.doesNotMatch(css, /animation:[^;]*infinite/);
+});
+
+test("the glass highlight and process belong to the home system", () => {
+  assert.match(css, /\.glass-highlight\s*\{/);
+  assert.match(css, /\.process-list\s*\{/);
 });
