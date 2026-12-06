@@ -118,6 +118,7 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { auditMocks } from "../scripts/check-mocks.js";
 
 async function fixture({ html = "", manifest = { version: 1, items: [] } } = {}) {
@@ -159,7 +160,7 @@ test("the CLI exits 1 when --fail-on-mock finds a mock", async () => {
   const manifest = { version: 1, items: [{ id: "x", page: "index.html", type: "image", note: "" }] };
   const { root, cleanup } = await fixture({ html: '<p data-mock="x"></p>', manifest });
   try {
-    const script = new URL("../scripts/check-mocks.js", import.meta.url).pathname;
+    const script = fileURLToPath(new URL("../scripts/check-mocks.js", import.meta.url));
     const result = spawnSync(process.execPath, [script, "--root", root, "--fail-on-mock"], { encoding: "utf8" });
     assert.equal(result.status, 1);
     assert.match(result.stdout + result.stderr, /x/);
