@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildWhatsAppUrl } from "../assets/js/contact.js";
+import { buildWhatsAppUrl, composeGlassMessage } from "../assets/js/contact.js";
 
 const js = readFileSync(new URL("../assets/js/main.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -16,11 +16,12 @@ const makeEl = (overrides = {}) => ({
   handlers: {},
   attrs: {},
   focused: false,
+  dataset: {},
   classList: {
-    open: false,
-    add(name) { if (name === "is-open") this.open = true; },
-    remove(name) { if (name === "is-open") this.open = false; },
-    contains(name) { return name === "is-open" ? this.open : false; },
+    set: new Set(),
+    add(name) { this.set.add(name); },
+    remove(name) { this.set.delete(name); },
+    contains(name) { return this.set.has(name); },
   },
   addEventListener(type, fn) { this.handlers[type] = fn; },
   setAttribute(name, value) { this.attrs[name] = value; },
@@ -240,5 +241,56 @@ test("a partially filled ticket opens WhatsApp and clears a previous error", asy
     assert.equal(f.error.hidden, true);
     assert.equal(f.status.hidden, true);
     assert.match(decodeURIComponent(new URL(f.secondCta.href).searchParams.get("text")), /Problema: ___\./);
+  });
+});
+
+const glassTicketFixture = (modelValue) => {
+  const ticket = makeEl({ dataset: { variant: "glass" } });
+  const model = { value: modelValue, focused: false, focus() { this.focused = true; } };
+  const error = { hidden: true };
+  const preview = { hidden: true };
+  const previewText = { textContent: "" };
+  const status = { hidden: true, textContent: "" };
+  const cta = {
+    href: "",
+    handlers: {},
+    addEventListener(type, fn) { this.handlers[type] = fn; },
+    hasAttribute(name) { return name === "data-wa-ticket"; },
+  };
+  return {
+    ticket, model, error, preview, previewText, status, cta,
+    selectors: {
+      ".os-ticket": ticket,
+      "#os-model": model,
+      "#os-error": error,
+      "#os-preview": preview,
+      "#os-preview-text": previewText,
+      "#cta-status": status,
+      "[data-wa-cta]": [cta],
+    },
+  };
+};
+
+test("the glass ficha composes the glass message from the model alone", async () => {
+  const f = glassTicketFixture("iPhone 12");
+  await withDoc(makeDoc(f.selectors), async () => {
+    const { initTicket } = await import("../assets/js/main.js");
+    initTicket();
+    assert.equal(f.cta.href, buildWhatsAppUrl(composeGlassMessage("iPhone 12")));
+    assert.equal(f.previewText.textContent, composeGlassMessage("iPhone 12"));
+    assert.equal(f.preview.hidden, false);
+  });
+});
+
+test("an empty glass ficha blocks its submit and focuses the model", async () => {
+  const f = glassTicketFixture("");
+  await withDoc(makeDoc(f.selectors), async () => {
+    const { initTicket } = await import("../assets/js/main.js");
+    initTicket();
+    let prevented = false;
+    f.cta.handlers.click({ preventDefault() { prevented = true; } });
+    assert.ok(prevented);
+    assert.equal(f.error.hidden, false);
+    assert.ok(f.model.focused);
   });
 });

@@ -1,10 +1,6 @@
-import { buildWhatsAppUrl } from "./contact.js";
+import { buildWhatsAppUrl, composeGlassMessage, composeHomeMessage } from "./contact.js";
 
-export function composeMessage(model, problem) {
-  const device = model.trim() || "___";
-  const fault = problem.trim() || "___";
-  return `Olá! Vim pelo site da TechCell. Modelo: ${device}. Problema: ${fault}. Posso mandar uma foto.`;
-}
+export const composeMessage = composeHomeMessage;
 
 export function initNavToggle() {
   const button = document.querySelector(".nav-toggle");
@@ -54,25 +50,36 @@ export function initTicket() {
   const ticket = document.querySelector(".os-ticket");
   const model = document.querySelector("#os-model");
   const problem = document.querySelector("#os-problem");
+  const isGlass = ticket?.dataset?.variant === "glass";
   const error = document.querySelector("#os-error");
   const preview = document.querySelector("#os-preview");
   const previewText = document.querySelector("#os-preview-text");
   const status = document.querySelector("#cta-status");
   const liveText = document.querySelector("#os-live-text");
   const ctas = Array.from(document.querySelectorAll("[data-wa-cta]") ?? []);
-  if (!ticket || !model || !problem) return;
+  if (!ticket || !model || (!isGlass && !problem)) return;
+
+  const compose = (modelValue, problemValue) =>
+    isGlass ? composeGlassMessage(modelValue) : composeHomeMessage(modelValue, problemValue);
+
+  const isFilled = () =>
+    isGlass ? Boolean(model.value.trim()) : Boolean(model.value.trim() || problem.value.trim());
 
   const refresh = () => {
-    const message = composeMessage(model.value, problem.value);
+    const message = compose(model.value, problem?.value ?? "");
     for (const cta of ctas) cta.href = buildWhatsAppUrl(message);
     if (previewText) previewText.textContent = message;
     if (status) status.hidden = true;
 
-    const filled = Boolean(model.value.trim() || problem.value.trim());
+    const filled = isFilled();
     // The senha has one state, on the visitor's own slip: waiting or ready.
     if (filled) ticket.classList.add?.("is-ready");
     else ticket.classList.remove?.("is-ready");
-    if (liveText) liveText.textContent = filled ? "Senha pronta" : "Aguardando";
+    if (liveText) {
+      liveText.textContent = filled
+        ? (isGlass ? "Ficha pronta" : "Senha pronta")
+        : "Aguardando";
+    }
     if (preview) preview.hidden = !filled;
     if (error && filled) error.hidden = true;
     return { message, filled };
@@ -94,7 +101,9 @@ export function initTicket() {
       }
 
       if (status) {
-        status.textContent = "Preencha o modelo ou o problema no ticket acima para enviar.";
+        status.textContent = isGlass
+          ? "Preencha o modelo na ficha acima para enviar."
+          : "Preencha o modelo ou o problema no ticket acima para enviar.";
         status.hidden = false;
       }
     });
