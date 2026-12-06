@@ -51,6 +51,15 @@ test("keyboard focus uses an ink ring and a lime ring on ink bands", () => {
   assert.match(css, /\.trust-band\s+:focus-visible[\s\S]{0,160}outline-color:\s*var\(--color-green\)/);
 });
 
+test("controls on the white ticket keep an ink focus ring", () => {
+  assert.match(css, /\.os-ticket\s+:focus-visible\s*\{[^}]*outline-color:\s*var\(--color-ink\)/);
+});
+
+test("blocked CTA feedback shows in place above the sticky bar", () => {
+  assert.match(css, /\.cta-status\s*\{[^}]*position:\s*fixed/);
+  assert.match(css, /\.btn-ink\s*\{[^}]*background:\s*var\(--color-ink\)/);
+});
+
 test("every type role is a token and headings use the headline and title steps", () => {
   for (const [name, value] of Object.entries({
     display: "clamp(2rem, 7vw, 3.4rem)",
@@ -87,7 +96,33 @@ test("the lead role owns its line height so mobile inheritance cannot tighten it
 });
 
 test("every inline link meets the 44px touch target floor", () => {
-  const rule = css.match(/\.site-nav a,\s*\.contact-item a,\s*\.site-footer a\s*\{([^}]*)\}/);
+  const rule = css.match(/\.site-nav a,\s*\.contact-item a,\s*\.proof a,\s*\.site-footer a\s*\{([^}]*)\}/);
   assert.ok(rule, "missing shared inline-link target rule");
   assert.match(rule[1], /min-height:\s*44px/);
+});
+
+test("buttons change color on hover without leaving the flat system", () => {
+  const hover = css.match(/\.btn:hover\s*\{([^}]*)\}/);
+  assert.ok(hover, "missing button hover state");
+  assert.match(hover[1], /filter:\s*brightness/);
+  assert.doesNotMatch(hover[1], /transform/);
+});
+
+test("the reveal never lowers text contrast", () => {
+  const reveal = css.match(/\.js\s+\.reveal\s*\{([^}]*)\}/);
+  assert.ok(reveal, "missing gated reveal state");
+  assert.doesNotMatch(reveal[1], /opacity:\s*0?\./);
+  assert.match(reveal[1], /transform:\s*translateY/);
+});
+
+test("the brand lockup makes the wordmark legible beside the fixed logo art", () => {
+  assert.match(css, /\.brand\s*\{[^}]*display:\s*inline-flex/);
+  assert.match(css, /\.brand-wordmark strong\s*\{[^}]*font-weight:\s*700/);
+  assert.match(css, /@media\s*\(max-width:\s*640px\)\s*\{[\s\S]*?\.brand-wordmark small\s*\{\s*display:\s*none/);
+});
+
+test("verifiable proof uses a ruled ledger, not a row of testimonial cards", () => {
+  assert.match(css, /\.proof-ledger\s*\{[^}]*border-top:\s*1px solid/);
+  assert.match(css, /\.proof-ledger\s*>\s*div\s*\{[^}]*border-bottom:\s*1px solid/);
+  assert.ok(!css.includes(".testimonials"));
 });

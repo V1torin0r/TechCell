@@ -1,37 +1,118 @@
+import { buildWhatsAppUrl } from "./contact.js";
+
+export function composeMessage(model, problem) {
+  const device = model.trim() || "___";
+  const fault = problem.trim() || "___";
+  return `Olá! Vim pelo site da TechCell. Modelo: ${device}. Problema: ${fault}. Posso mandar uma foto.`;
+}
+
 export function initNavToggle() {
   const button = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".site-nav");
   if (!button || !nav) return;
 
+  let isOpen = false;
+
+  const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    nav.classList.remove("is-open");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Abrir menu");
+  };
+
   button.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    button.setAttribute("aria-expanded", String(isOpen));
-    button.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+    if (isOpen) {
+      close();
+      return;
+    }
+    isOpen = true;
+    nav.classList.add("is-open");
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-label", "Fechar menu");
   });
 
   nav.addEventListener("click", (event) => {
     if (!event.target.closest?.("a")) return;
-    nav.classList.remove("is-open");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", "Abrir menu");
+    close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isOpen) return;
+    close();
+    button.focus?.();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!isOpen) return;
+    if (button.contains?.(event.target) || nav.contains?.(event.target)) return;
+    close();
   });
 }
 
 export function initTicket() {
   const ticket = document.querySelector(".os-ticket");
-  const link = document.querySelector(".os-submit");
   const model = document.querySelector("#os-model");
   const problem = document.querySelector("#os-problem");
-  if (!ticket || !link || !model || !problem) return;
+  const error = document.querySelector("#os-error");
+  const preview = document.querySelector("#os-preview");
+  const previewText = document.querySelector("#os-preview-text");
+  const status = document.querySelector("#cta-status");
+  const liveText = document.querySelector("#os-live-text");
+  const ctas = Array.from(document.querySelectorAll("[data-wa-cta]") ?? []);
+  if (!ticket || !model || !problem) return;
 
-  const updateLink = () => {
-    const device = model.value.trim() || "___";
-    const fault = problem.value.trim() || "___";
-    const message = `Olá! Vim pelo site da TechCell. Modelo: ${device}. Problema: ${fault}. Posso mandar uma foto.`;
-    link.href = `https://wa.me/5591993455018?text=${encodeURIComponent(message)}`;
+  const refresh = () => {
+    const message = composeMessage(model.value, problem.value);
+    for (const cta of ctas) cta.href = buildWhatsAppUrl(message);
+    if (previewText) previewText.textContent = message;
+    if (status) status.hidden = true;
+
+    const filled = Boolean(model.value.trim() || problem.value.trim());
+    // The senha has one state, on the visitor's own slip: waiting or ready.
+    if (filled) ticket.classList.add?.("is-ready");
+    else ticket.classList.remove?.("is-ready");
+    if (liveText) liveText.textContent = filled ? "Senha pronta" : "Aguardando";
+    if (preview) preview.hidden = !filled;
+    if (error && filled) error.hidden = true;
+    return { message, filled };
   };
 
-  ticket.addEventListener("input", updateLink);
+  ticket.addEventListener("input", refresh);
+
+  for (const cta of ctas) {
+    cta.addEventListener("click", (event) => {
+      if (refresh().filled) return;
+      event.preventDefault();
+
+      // The ticket's own button points the visitor to the fields right above.
+      // Any other CTA answers where the visitor clicked, without scrolling away.
+      if (cta.hasAttribute?.("data-wa-ticket")) {
+        if (error) error.hidden = false;
+        model.focus?.();
+        return;
+      }
+
+      if (status) {
+        status.textContent = "Preencha o modelo ou o problema no ticket acima para enviar.";
+        status.hidden = false;
+      }
+    });
+  }
+
+  refresh();
+}
+
+export function initStickyCta() {
+  const bar = document.querySelector(".mobile-cta");
+  const ticket = document.querySelector(".os-ticket");
+  if (!bar || !ticket || typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+
+  const observer = new window.IntersectionObserver(
+    ([entry]) => { bar.hidden = entry.isIntersecting; },
+    { threshold: 0.35 },
+  );
+  observer.observe(ticket);
 }
 
 export function initReveal() {
@@ -55,9 +136,36 @@ export function initReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
+export function initServiceRail() {
+  const services = document.querySelector("#servicos");
+  const board = document.querySelector(".senha-board");
+  if (!services || !board || typeof window === "undefined") return;
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    if (!services.getBoundingClientRect) return;
+    const rect = services.getBoundingClientRect();
+    const span = rect.height - window.innerHeight * 0.4;
+    const progress = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
+    board.style.setProperty("--line-progress", progress.toFixed(3));
+  };
+  const schedule = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame ? window.requestAnimationFrame(update) : 0;
+    if (!frame) update();
+  };
+
+  window.addEventListener?.("scroll", schedule, { passive: true });
+  window.addEventListener?.("resize", schedule);
+  update();
+}
+
 function start() {
   initNavToggle();
   initTicket();
+  initStickyCta();
+  initServiceRail();
   initReveal();
 }
 

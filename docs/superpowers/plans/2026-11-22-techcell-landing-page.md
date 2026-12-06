@@ -18,7 +18,7 @@
 - Do not use `--color-green` as text on `--color-white` (fails WCAG AA). Green is a background or graphic only; text on green is `--color-ink`.
 - Language: `pt-BR`. All copy in Portuguese.
 - Factual values that must appear verbatim (never invent or change):
-  - Address: `R. Olímpio Rodrigues, 943 - Barcarena, PA - CEP 68445-000`
+  - Address: `Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212`
   - Hours: `Segunda a sábado, 8h às 18h`
   - **Single official phone/WhatsApp: `(91) 99345-5018`** → `https://wa.me/5591993455018` and `tel:+5591993455018`. The `(91) 98524-2860` in the logo art is not an attendance number and gets no clickable button.
   - Instagram: `https://www.instagram.com/techcell_ofc1/`
@@ -135,7 +135,7 @@ test("meta description mentions Barcarena", () => {
 });
 
 test("address is present verbatim", () => {
-  assert.ok(html.includes("R. Olímpio Rodrigues, 943 - Barcarena, PA - CEP 68445-000"));
+  assert.ok(html.includes("Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212"));
 });
 
 test("hours are present", () => {

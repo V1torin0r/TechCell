@@ -15,10 +15,15 @@
   --size-body: 1rem;
   --size-body-compact: 15px;
   --size-label: 0.8rem;
+  --size-readout: 0.72rem;
+  --size-control: 0.85rem;
   --size-quote: 1.05rem;
   --size-small: 0.9rem;
   --size-queue-numeral: 1.5rem;
   --size-ticket-numeral: 1.75rem;
+
+  --font-led: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-prose: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --radius-paper: 2px;
   --radius-panel: 4px;
@@ -31,11 +36,19 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-color: var(--color-green) var(--color-ink);
+  scrollbar-width: thin;
+}
+
 body {
   margin: 0;
-  background: var(--color-white);
-  color: var(--color-ink);
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--color-ink);
+  /* The unlit pixel field: the board itself, not a picture pasted on it. */
+  background-image: radial-gradient(circle, rgba(117, 221, 2, 0.075) 0.75px, transparent 0.9px);
+  background-size: 6px 6px;
+  color: var(--color-white);
+  font-family: var(--font-prose);
   font-size: var(--size-body);
   line-height: 1.5;
 }
@@ -46,8 +59,12 @@ img {
   display: block;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 7rem;
 }
 
 a {
@@ -56,6 +73,7 @@ a {
 
 .site-nav a,
 .contact-item a,
+.proof a,
 .site-footer a {
   display: inline-flex;
   align-items: center;
@@ -65,27 +83,36 @@ a {
 h1, h2, h3 {
   line-height: 1.15;
   margin: 0 0 0.6em;
+  text-wrap: balance;
 }
 
 h1 {
-  letter-spacing: -0.03em;
+  font-family: var(--font-led);
+  font-size: var(--size-display);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
 }
 
 h2 {
+  font-family: var(--font-led);
   font-size: var(--size-headline);
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 h3 {
   font-size: var(--size-title);
+  font-weight: 700;
 }
 
 p {
   margin: 0 0 1rem;
+  text-wrap: pretty;
 }
 
 section {
-  padding: 3.5rem 1.25rem;
+  padding: 4rem 1.25rem;
 }
 
 ::selection {
@@ -97,38 +124,43 @@ input {
   caret-color: var(--color-ink);
 }
 
-html {
-  scrollbar-color: var(--color-gray-light) var(--color-white);
-  scrollbar-width: thin;
+.section-heading {
+  max-width: 70rem;
+  margin: 0 auto 2.75rem;
+  text-align: left;
 }
 
-.section-heading {
-  max-width: 46rem;
-  margin: 0 auto 2rem;
-  text-align: center;
+.section-heading h2,
+.section-heading p {
+  max-width: 48rem;
 }
 
 .section-heading p {
-  color: var(--color-gray);
+  color: var(--color-gray-light);
 }
 
+/* Buttons: one ink-on-lime action, one outlined call. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
   padding: 0.75rem 1.25rem;
   border: 0;
   border-radius: var(--radius-control);
+  font-family: var(--font-led);
+  font-size: var(--size-control);
   font-weight: 700;
+  letter-spacing: 0.04em;
   text-decoration: none;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform 120ms ease, filter 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease, filter 120ms ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
-  filter: brightness(0.95);
+  filter: brightness(0.94);
 }
 
 .btn-primary {
@@ -142,35 +174,128 @@ html {
   border: 1px solid var(--color-white);
 }
 
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 1px solid var(--color-ink);
+}
+
+.btn-ink:hover {
+  filter: brightness(1.15);
+}
+
+.btn:active {
+  filter: brightness(1.08);
+}
+
+.btn-arrow {
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* Header: a lit strip above the board. */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 30;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.6rem 1.25rem;
-  background: var(--color-white);
+  background: var(--color-ink);
   border-bottom: 3px solid var(--color-green);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+/* The logo art is fixed; a paper chip keeps it legible on the ink header. */
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  background: var(--color-white);
+  border-radius: var(--radius-paper);
 }
 
 .brand img {
   width: auto;
-  height: 44px;
+  height: 40px;
+}
+
+.brand-wordmark {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.1;
+  font-family: var(--font-led);
+}
+
+.brand-wordmark strong {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.brand-wordmark small {
+  color: var(--color-gray-light);
+  font-size: var(--size-label);
+  letter-spacing: 0.02em;
+}
+
+.header-status {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: var(--font-led);
+  font-size: var(--size-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray-light);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--color-green);
 }
 
 .nav-toggle {
   min-height: 44px;
   padding: 0.5rem 0.9rem;
-  border: 2px solid var(--color-ink);
+  border: 1px solid var(--color-green);
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--color-ink);
-  font: inherit;
+  color: var(--color-green);
+  font-family: var(--font-led);
+  font-size: var(--size-label);
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: rgba(117, 221, 2, 0.12);
+}
+
+.nav-toggle[aria-expanded="true"] {
+  background: var(--color-green);
+  color: var(--color-ink);
 }
 
 .site-nav {
@@ -187,21 +312,77 @@ html {
 .site-nav a {
   padding: 0.6rem 0.25rem;
   text-decoration: none;
+  font-family: var(--font-led);
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
 }
 
 .site-nav a:hover {
-  color: var(--color-gray);
+  color: var(--color-green);
 }
 
 .header-cta {
   display: none;
 }
 
-/* The counter board. */
+/* The rolling line: the board is live. */
+.ticker {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.35rem 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(117, 221, 2, 0.28);
+  font-family: var(--font-led);
+  font-size: var(--size-readout);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-green);
+}
+
+.ticker-tag {
+  flex: none;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  margin: -0.35rem 0;
+  padding: 0 0.8rem;
+  background: var(--color-green);
+  color: var(--color-ink);
+}
+
+.ticker-window {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+}
+
+.ticker-track span {
+  padding: 0.2rem 2rem 0.2rem 0;
+  white-space: nowrap;
+}
+
+@keyframes board-ticker {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes senha-flip {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(0); }
+}
+
+/* Hero: the counter's lit field. */
 .hero {
-  background: var(--color-ink);
-  color: var(--color-white);
+  padding-top: 3rem;
 }
 
 .hero-inner {
@@ -213,8 +394,19 @@ html {
 }
 
 .hero h1 {
-  font-size: var(--size-display);
-  max-width: 22ch;
+  max-width: 24ch;
+}
+
+.hero-senhas {
+  display: none;
+}
+
+.lit {
+  color: var(--color-green);
+  text-decoration: underline;
+  text-decoration-color: var(--color-green);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
 }
 
 .hero-lead {
@@ -224,20 +416,79 @@ html {
   max-width: 38rem;
 }
 
+.hero-meta {
+  margin: 0;
+  font-family: var(--font-led);
+  font-size: var(--size-readout);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-light);
+}
+
+.hero-meta span + span::before {
+  content: " / ";
+  color: var(--color-green);
+}
+
+/* The visitor's senha: a printed slip on the board. */
 .os-ticket {
+  position: relative;
+  overflow: hidden;
   background: var(--color-white);
   color: var(--color-ink);
   padding: 1.5rem;
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-paper);
+}
+
+.os-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--color-white) radial-gradient(circle, var(--color-green) 1.5px, transparent 1.7px) 0 0 / 6px 6px;
+}
+
+.os-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .os-kicker {
-  margin: 0 0 1.25rem;
+  margin: 0;
+  font-family: var(--font-led);
   font-size: var(--size-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.os-ticket.is-ready .os-kicker {
+  color: var(--color-gray);
+}
+
+.os-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-led);
+  font-size: var(--size-readout);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-gray);
+}
+
+.os-live .status-dot {
+  background: var(--color-gray);
+}
+
+.os-ticket.is-ready .os-live .status-dot {
+  background: var(--color-green);
 }
 
 .os-fields {
@@ -248,6 +499,7 @@ html {
 .os-field label {
   display: block;
   margin-bottom: 0.35rem;
+  font-family: var(--font-led);
   font-size: var(--size-label);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -260,11 +512,11 @@ html {
   min-height: 44px;
   padding: 0.4rem 0;
   border: 0;
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-gray-light);
   border-radius: 0;
   background: transparent;
   color: var(--color-ink);
-  font: inherit;
+  font-family: var(--font-led);
   font-size: var(--size-body);
 }
 
@@ -274,8 +526,6 @@ html {
 }
 
 .os-field input:focus-visible {
-  outline: 3px solid var(--color-ink);
-  outline-offset: 3px;
   border-bottom-color: var(--color-green);
 }
 
@@ -285,9 +535,57 @@ html {
   font-size: var(--size-small);
 }
 
+.os-error {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-paper);
+  font-size: var(--size-small);
+  font-weight: 700;
+}
+
+.os-preview {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem;
+  background: var(--color-paper-tint);
+  border-radius: var(--radius-paper);
+  font-size: var(--size-small);
+}
+
+.os-preview-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-gray);
+  font-family: var(--font-led);
+  font-size: var(--size-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.os-preview-text {
+  overflow-wrap: anywhere;
+}
+
 .os-submit {
   width: 100%;
   margin-top: 1.25rem;
+}
+
+.os-call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  font-family: var(--font-led);
+  font-size: var(--size-small);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.os-call:hover {
+  color: var(--color-gray);
 }
 
 .os-note {
@@ -296,16 +594,19 @@ html {
   color: var(--color-gray);
 }
 
+/* Three jobs that arrived at the counter. */
 .queue-label {
   margin: 0 0 0.75rem;
+  font-family: var(--font-led);
   font-size: var(--size-label);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-gray-light);
 }
 
 .hero-queue {
+  max-width: 40rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -314,11 +615,13 @@ html {
 
 .hero-queue li {
   display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-columns: 2.5rem 1fr;
   gap: 0.75rem;
   align-items: baseline;
   padding: 0.85rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-led);
+  font-size: 0.9rem;
 }
 
 .queue-no {
@@ -330,24 +633,7 @@ html {
   color: var(--color-green);
 }
 
-.queue-state {
-  padding: 0.2rem 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: var(--radius-paper);
-  font-size: var(--size-label);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--color-gray-light);
-}
-
-/* Guarantees, stamped onto the same dark counter. */
-.trust-band {
-  background: var(--color-ink);
-  color: var(--color-white);
-}
-
+/* Guarantees, ruled onto the same board. */
 .trust-band .section-heading p {
   color: var(--color-gray-light);
 }
@@ -363,13 +649,26 @@ html {
 }
 
 .trust-grid li {
+  position: relative;
   display: grid;
   gap: 0.25rem;
-  padding: 1.25rem 0;
+  padding: 1.25rem 0 1.25rem 1.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+.trust-grid li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.55rem;
+  width: 8px;
+  height: 8px;
+  background: var(--color-green);
+}
+
 .trust-grid strong {
+  font-family: var(--font-led);
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
@@ -378,18 +677,10 @@ html {
   color: var(--color-gray-light);
 }
 
-/* Six numbered tickets on the board. */
-.services {
-  background: var(--color-white);
-}
-
+/* Six senhas called in order, on one continuous rail. */
 .board {
   max-width: 70rem;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
-  background: var(--color-ink);
-  color: var(--color-white);
-  border-radius: var(--radius-panel);
 }
 
 .board-head {
@@ -398,12 +689,11 @@ html {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 
 .board .section-heading {
   margin: 0;
-  text-align: left;
 }
 
 .board .section-heading p {
@@ -412,63 +702,91 @@ html {
 
 .board-count {
   margin: 0;
+  font-family: var(--font-led);
   font-size: var(--size-label);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-green);
   white-space: nowrap;
 }
 
-.services-grid {
+.senha-board {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.senha-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(117, 221, 2, 0.2);
+}
+
+.senha-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-green);
+  transform-origin: top;
+  transform: scaleY(var(--line-progress, 0));
+}
+
+.senha-list {
   display: grid;
-  gap: 1rem;
+  gap: 0;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .service-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.25rem;
-  background: var(--color-white);
-  color: var(--color-ink);
-  border: 1px solid var(--color-gray-light);
-  border-radius: var(--radius-paper);
+  display: grid;
+  grid-template-columns: 3rem 1fr 1rem;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .ticket-no {
-  align-self: flex-start;
-  padding: 0.1rem 0.4rem;
-  background: var(--color-green);
-  color: var(--color-ink);
+  font-family: var(--font-led);
   font-size: var(--size-ticket-numeral);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  color: var(--color-green);
 }
 
-.service-card h3 {
+.senha-body h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-led);
+  color: var(--color-white);
+}
+
+.senha-body p {
   margin: 0;
+  color: var(--color-gray-light);
+  font-size: var(--size-small);
 }
 
-.service-card p {
-  margin: 0;
-  color: var(--color-gray);
+.senha-chevron {
+  width: 10px;
+  height: 10px;
+  margin-top: 0.5rem;
+  border-top: 2px solid var(--color-green);
+  border-right: 2px solid var(--color-green);
+  transform: rotate(45deg) scale(0.7);
+  opacity: 0.55;
+  transition: transform 160ms ease, opacity 160ms ease;
 }
 
-.ticket-state {
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-gray-light);
-  font-size: var(--size-label);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-gray);
+.service-card:hover .senha-chevron {
+  transform: rotate(45deg) scale(0.95);
+  opacity: 1;
 }
 
 .board-foot {
@@ -479,8 +797,14 @@ html {
   color: var(--color-gray-light);
 }
 
+/* Paper sections: long reading stays quiet. */
 .products {
   background: var(--color-paper-tint);
+  color: var(--color-ink);
+}
+
+.products .section-heading p {
+  color: var(--color-gray);
 }
 
 .products-row {
@@ -505,6 +829,7 @@ html {
 .products-list li {
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-led);
   font-weight: 700;
 }
 
@@ -512,7 +837,11 @@ html {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  font-family: var(--font-led);
+  font-size: var(--size-control);
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -521,37 +850,45 @@ html {
   color: var(--color-gray);
 }
 
-.testimonials {
+.proof {
   background: var(--color-white);
+  color: var(--color-ink);
 }
 
-.testimonials-grid {
-  max-width: 70rem;
-  margin: 0 auto;
-  display: grid;
-  gap: 1rem;
-}
-
-.testimonials blockquote {
-  margin: 0;
-  padding: 1.25rem;
-  background: var(--color-white);
-  border: 1px solid var(--color-gray-light);
-  border-radius: var(--radius-paper);
-}
-
-.testimonials blockquote p {
-  font-size: var(--size-quote);
-}
-
-.testimonials footer {
+.proof .section-heading p {
   color: var(--color-gray);
-  font-size: var(--size-small);
 }
 
-.contact {
-  background: var(--color-ink);
-  color: var(--color-white);
+.proof-ledger {
+  max-width: 48rem;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-gray-light);
+}
+
+.proof-ledger > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--color-gray-light);
+}
+
+.proof-ledger dt {
+  font-family: var(--font-led);
+  font-size: var(--size-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+}
+
+.proof-ledger dd {
+  margin: 0;
+}
+
+.contact .section-heading p {
+  color: var(--color-gray-light);
 }
 
 .contact-inner {
@@ -560,12 +897,8 @@ html {
 }
 
 .contact .section-heading {
-  margin-left: 0;
+  margin: 0 0 2.75rem;
   text-align: left;
-}
-
-.contact .section-heading p {
-  color: var(--color-gray-light);
 }
 
 .contact-grid {
@@ -579,6 +912,7 @@ html {
 }
 
 .contact-item h3 {
+  font-family: var(--font-led);
   color: var(--color-white);
 }
 
@@ -600,13 +934,22 @@ html {
   background: var(--color-ink);
   color: var(--color-white);
   border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-led);
+  font-size: var(--size-small);
 }
 
 .site-footer p {
   margin: 0;
 }
 
-/* The one action that stays within reach once the hero has scrolled away. */
+.site-footer a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* One action stays within reach once the hero has scrolled away. */
 .mobile-cta {
   position: fixed;
   left: 0;
@@ -625,6 +968,32 @@ html {
   max-width: 22rem;
 }
 
+.cta-status {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-tint);
+  color: var(--color-ink);
+  font-family: var(--font-led);
+  font-size: var(--size-small);
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .cta-status {
+    bottom: 1.5rem;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -633,6 +1002,7 @@ html {
   padding: 0.75rem 1rem;
   background: var(--color-green);
   color: var(--color-ink);
+  font-family: var(--font-led);
   font-weight: 700;
 }
 
@@ -646,13 +1016,22 @@ html {
   outline-offset: 3px;
 }
 
-.hero :focus-visible,
 .trust-band :focus-visible,
-.board-head :focus-visible,
-.board-foot :focus-visible,
+.hero :focus-visible,
+.services :focus-visible,
 .contact :focus-visible,
 .site-footer :focus-visible {
   outline-color: var(--color-green);
+}
+
+.site-header :focus-visible,
+.ticker :focus-visible {
+  outline-color: var(--color-green);
+}
+
+/* The printed slip keeps an ink ring on paper. */
+.os-ticket :focus-visible {
+  outline-color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -660,14 +1039,20 @@ html {
     scroll-behavior: smooth;
   }
 
+  .ticker-track {
+    animation: board-ticker 34s linear infinite;
+  }
+
+  .os-ticket.is-ready .os-kicker {
+    animation: senha-flip 360ms steps(3, end);
+  }
+
   .js .reveal {
-    opacity: 0.6;
-    transform: translateY(4px);
-    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(6px);
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .js .reveal.is-visible {
-    opacity: 1;
     transform: none;
   }
 }
@@ -684,24 +1069,29 @@ html {
   }
 
   section {
-    padding: 2.75rem 1rem;
+    padding: 3rem 1rem;
+  }
+
+  .hero {
+    padding-top: 2.5rem;
   }
 
   .brand img {
-    height: 40px;
+    height: 36px;
   }
 
-  .board {
-    padding: 1.5rem 1rem;
+  .brand-wordmark small {
+    display: none;
   }
 
-  .hero-queue li {
-    grid-template-columns: 2.25rem 1fr;
+  .service-card {
+    grid-template-columns: 2.6rem 1fr 0.8rem;
+    gap: 0.7rem;
   }
 
-  .queue-state {
-    grid-column: 2;
-    justify-self: start;
+  .proof-ledger > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 
   .contact-item .btn + .btn {
@@ -723,6 +1113,11 @@ html {
     display: flex;
     width: auto;
     flex-direction: row;
+    gap: 1.25rem;
+  }
+
+  .header-status {
+    display: inline-flex;
   }
 
   .header-cta {
@@ -735,6 +1130,7 @@ html {
 
   .hero-copy {
     grid-column: 1;
+    grid-row: 1;
   }
 
   .os-ticket {
@@ -742,8 +1138,41 @@ html {
     grid-row: 1;
   }
 
-  .hero-queue {
+  .hero-senhas {
+    grid-column: 2;
+    grid-row: 2;
+    display: block;
+  }
+
+  .hero-senhas-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .hero-senhas-list li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: var(--font-led);
+    font-size: var(--size-readout);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-gray-light);
+  }
+
+  .hero-senhas-list span {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-green);
+  }
+
+  .hero-queue-wrap {
     grid-column: 1 / -1;
+    grid-row: 3;
   }
 
   .os-fields {
@@ -755,9 +1184,18 @@ html {
     column-gap: 2.5rem;
   }
 
-  .services-grid,
-  .testimonials-grid,
+  .service-card {
+    grid-template-columns: 3.5rem 1fr 1.5rem;
+    gap: 1.5rem;
+  }
+
   .contact-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .brand-wordmark small {
+    display: none;
   }
 }

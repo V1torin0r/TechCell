@@ -1,72 +1,68 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T18:40:00Z",
+  "generatedAt": "2026-12-05T00:00:00Z",
   "title": "Design System: TechCell",
   "extensions": {
     "colorMeta": {
       "signal-lime": {
         "role": "primary",
-        "displayName": "Lime de Sinalização",
+        "displayName": "Luz de Sinalização",
         "canonical": "#75DD02",
-        "tonalRamp": ["#1E3A00", "#2F5A00", "#417A00", "#559B00", "#75DD02", "#9BE84D", "#C7F39B", "#EAFBD3"]
+        "tonalRamp": ["#1c3803", "#2a5305", "#3c7507", "#529b08", "#6bc20a", "#8fef2b", "#b6f777", "#dcfbc2"]
       },
       "workshop-ink": {
         "role": "secondary",
         "displayName": "Preto de Oficina",
         "canonical": "#0C1014",
-        "tonalRamp": ["#0C1014", "#1A2026", "#2A3238", "#3D464D", "#525C64", "#6C757D", "#98A0A6", "#D5D9DC"]
+        "tonalRamp": ["#0C1014", "#161d24", "#212b34", "#2d3a45", "#3a4a58", "#4d6070", "#728a9b", "#b6c6d1"]
       },
       "paper-white": {
         "role": "neutral",
         "displayName": "Branco Papel",
         "canonical": "#FFFFFF",
-        "tonalRamp": ["#111111", "#3A3A3A", "#666666", "#8F8F8F", "#B8B8B8", "#D9D9D9", "#EFEFEF", "#FFFFFF"]
+        "tonalRamp": ["#3a3a3a", "#565656", "#737373", "#909090", "#adadad", "#c9c9c9", "#e5e5e5", "#FFFFFF"]
       },
       "graphite": {
         "role": "neutral",
         "displayName": "Cinza Grafite",
         "canonical": "#666666",
-        "tonalRamp": ["#141414", "#2B2B2B", "#444444", "#666666", "#8A8A8A", "#ADADAD", "#CFCFCF", "#EFEFEF"]
+        "tonalRamp": ["#1a1a1a", "#333333", "#4d4d4d", "#666666", "#808080", "#999999", "#b3b3b3", "#cccccc"]
       },
       "bench-line": {
         "role": "neutral",
         "displayName": "Cinza de Bancada",
         "canonical": "#D9D9D9",
-        "tonalRamp": ["#3B3B3B", "#5E5E5E", "#808080", "#A3A3A3", "#C0C0C0", "#D9D9D9", "#E8E8E8", "#F6F6F6"]
+        "tonalRamp": ["#404040", "#606060", "#808080", "#a0a0a0", "#bfbfbf", "#D9D9D9", "#ebebeb", "#f7f7f7"]
       },
       "paper-tint": {
         "role": "neutral",
         "displayName": "Papel Esverdeado",
         "canonical": "#F7F8F5",
-        "tonalRamp": ["#2B2E28", "#4E5349", "#747A6C", "#9BA294", "#C2C8BC", "#DDE2D8", "#F7F8F5", "#FFFFFF"]
+        "tonalRamp": ["#4b5048", "#6e7468", "#91988b", "#b3baae", "#d2d8cd", "#e6e9e1", "#F7F8F5", "#ffffff"]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero h1 only — the one place the page shouts." },
-      "headline": { "displayName": "Headline", "purpose": "Section h2, 1.5rem." },
-      "title": { "displayName": "Title", "purpose": "Ticket and contact h3, 1.17rem." },
-      "queueNumeral": { "displayName": "Queue Numeral", "purpose": "Example job numbers in the first viewport, 1.5rem, tabular." },
-      "ticketNumeral": { "displayName": "Ticket Numeral", "purpose": "Service ticket number chip, 1.75rem, tabular." },
-      "lead": { "displayName": "Lead", "purpose": "Hero supporting paragraph, capped at 38rem." },
-      "body": { "displayName": "Body", "purpose": "All prose; drops to 15px below 640px." },
-      "label": { "displayName": "Label", "purpose": "Stamped uppercase field names and states." },
-      "small": { "displayName": "Small", "purpose": "Testimonial attribution and notes." },
-      "quote": { "displayName": "Quote", "purpose": "Testimonial copy, 1.05rem." },
-      "compactBody": { "displayName": "Compact Body", "purpose": "Body copy below 640px (15px)." }
+      "display": { "displayName": "Display", "purpose": "The hero headline only; lit place name uses lime with a 3px underline." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings on the lit field." },
+      "title": { "displayName": "Title", "purpose": "Senha rows and contact items." },
+      "lead": { "displayName": "Lead", "purpose": "The single hero sentence, capped at 38rem." },
+      "body": { "displayName": "Body", "purpose": "All reading prose; 15px below 640px." },
+      "label": { "displayName": "Label", "purpose": "Stamped field names and the senha state word." },
+      "readout": { "displayName": "Readout", "purpose": "Ticker, status line and measured facts; short values only." },
+      "control": { "displayName": "Control", "purpose": "Button and inline-link labels." },
+      "queueNumeral": { "displayName": "Queue numeral", "purpose": "The three example jobs in the first viewport." },
+      "ticketNumeral": { "displayName": "Ticket numeral", "purpose": "The lit senha number on each service row." },
+      "compactBody": { "displayName": "Compact body", "purpose": "Body size below 640px." }
     },
-    "radii": [
-      { "name": "paper", "value": "2px", "purpose": "Service tickets and quote blocks." },
-      { "name": "panel", "value": "4px", "purpose": "The order ticket and the service board." },
-      { "name": "control", "value": "6px", "purpose": "Buttons and menu toggle." }
-    ],
     "shadows": [],
     "motion": [
-      { "name": "state", "value": "120ms ease", "purpose": "Button hover lift and brightness change." },
-      { "name": "stamp", "value": "420ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "One JS-gated settle on the first-viewport ticket; content stays legible throughout." }
+      { "name": "board-ticker", "value": "transform 34s linear infinite", "purpose": "The rolling line; disabled under reduced motion." },
+      { "name": "senha-flip", "value": "transform 360ms steps(3, end)", "purpose": "One-state flip when the visitor's senha becomes ready." },
+      { "name": "rail-progress", "value": "scaleY(var(--line-progress))", "purpose": "Scroll-linked fill of the service rail." }
     ],
     "breakpoints": [
-      { "name": "compact", "value": "640px", "purpose": "Tightens section padding and body type." },
-      { "name": "grid", "value": "768px", "purpose": "Horizontal nav, header CTA, two-column hero, 2- and 3-column grids." }
+      { "name": "compact", "value": "640px" },
+      { "name": "wide", "value": "768px" }
     ]
   },
   "components": [
@@ -74,113 +70,115 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The WhatsApp ticket action, header CTA, contact CTA and sticky bar. Lime fill, ink label.",
-      "html": "<a class=\"btn btn-primary\" href=\"#\">Abrir ticket no WhatsApp</a>",
-      "css": ".btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 20px; border: 0; border-radius: 6px; font-weight: 700; text-decoration: none; transition: transform 120ms ease, filter 120ms ease; } .btn-primary { background: var(--color-green, #75DD02); color: var(--color-ink, #0C1014); }"
+      "description": "The lime action that composes and opens the WhatsApp ticket.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">ABRIR SENHA NO WHATSAPP</a>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:12px 20px; background:#75DD02; color:#0C1014; border:0; border-radius:6px; font:700 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; transition:filter 120ms ease; } .ds-btn-primary:hover { filter:brightness(0.94); } .ds-btn-primary:focus-visible { outline:3px solid #0C1014; outline-offset:3px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Transparent with a white border on ink — the phone call.",
-      "html": "<a class=\"btn btn-secondary\" href=\"#\">Ligar</a>",
-      "css": ".btn-secondary { background: transparent; color: var(--color-white, #FFFFFF); border: 1px solid var(--color-white, #FFFFFF); }"
+      "description": "Outlined call action on the ink field.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"tel:\">LIGAR</a>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:12px 20px; background:transparent; color:#FFFFFF; border:1px solid #FFFFFF; border-radius:6px; font:700 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; transition:filter 120ms ease; } .ds-btn-secondary:hover { filter:brightness(0.94); } .ds-btn-secondary:focus-visible { outline:3px solid #75DD02; outline-offset:3px; }"
     },
     {
-      "name": "Menu Toggle",
+      "name": "Ink Button",
       "kind": "button",
-      "refersTo": "nav-toggle",
-      "description": "Mobile-only bordered control that opens the nav list.",
-      "html": "<button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\">Menu</button>",
-      "css": ".nav-toggle { min-height: 44px; padding: 8px 14px; border: 2px solid var(--color-ink, #0C1014); border-radius: 6px; background: transparent; color: var(--color-ink, #0C1014); font-weight: 700; }"
+      "refersTo": "button-ink",
+      "description": "The sticky mobile WhatsApp bar button.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">FALAR NO WHATSAPP</a>",
+      "css": ".ds-btn-ink { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:12px 20px; background:#0C1014; color:#FFFFFF; border:1px solid #0C1014; border-radius:6px; font:700 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; transition:filter 120ms ease; } .ds-btn-ink:hover { filter:brightness(1.15); } .ds-btn-ink:focus-visible { outline:3px solid #0C1014; outline-offset:3px; }"
     },
     {
-      "name": "Order Ticket",
-      "kind": "custom",
-      "refersTo": "os-ticket",
-      "description": "The first-viewport working action: two fields and a WhatsApp button; JS writes the visitor's details into the message.",
-      "html": "<div class=\"os-ticket\"><p class=\"os-kicker\">Ordem de serviço — abertura</p><div class=\"os-fields\"><label for=\"os-model\">Modelo do celular</label><input id=\"os-model\"><label for=\"os-problem\">O que aconteceu</label><input id=\"os-problem\"></div><a class=\"btn btn-primary os-submit\" href=\"#\">Abrir ticket no WhatsApp</a></div>",
-      "css": ".os-ticket { padding: 24px; background: var(--color-white, #FFFFFF); border-radius: 4px; } .os-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray, #666666); } .os-field input { width: 100%; min-height: 44px; border: 0; border-bottom: 1px solid var(--color-ink, #0C1014); background: transparent; font: inherit; }"
-    },
-    {
-      "name": "Service Ticket",
+      "name": "Senha Slip",
       "kind": "card",
-      "refersTo": "service-ticket",
-      "description": "A white paper ticket on the ink board: lime number chip, service name, description, ruled state line.",
-      "html": "<li class=\"service-card\"><span class=\"ticket-no\">01</span><h3>Tela e estética</h3><p>Troca de tela, troca apenas do vidro, tampa traseira e carcaça.</p><span class=\"ticket-state\">Atendimento aberto</span></li>",
-      "css": ".service-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--color-white, #FFFFFF); border: 1px solid var(--color-gray-light, #D9D9D9); border-radius: 2px; } .ticket-no { padding: 2px 6px; background: var(--color-green, #75DD02); color: var(--color-ink, #0C1014); font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; } .ticket-state { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--color-gray-light, #D9D9D9); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gray, #666666); }"
+      "refersTo": "senha-slip",
+      "description": "The printed white ticket on the lit field, holding the working WhatsApp form.",
+      "html": "<div class=\"ds-senha-slip\"><p class=\"ds-senha-label\">SUA SENHA · ABERTURA</p></div>",
+      "css": ".ds-senha-slip { position:relative; overflow:hidden; background:#FFFFFF; color:#0C1014; padding:24px; border-radius:2px; } .ds-senha-slip::before { content:\"\"; position:absolute; inset:0 0 auto; height:6px; background:#FFFFFF radial-gradient(circle, #75DD02 1.5px, transparent 1.7px) 0 0 / 6px 6px; } .ds-senha-label { margin:0 0 20px; font:700 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:0.1em; text-transform:uppercase; }"
     },
     {
-      "name": "Guarantee Row",
-      "kind": "custom",
-      "refersTo": "trust-item",
-      "description": "Four facts on the ink band, separated by hairlines; claim and proof in one row.",
-      "html": "<ul class=\"trust-grid\"><li><strong>Orçamento e diagnóstico gratuitos</strong><span>Você sabe o que será feito e quanto custa antes de autorizar.</span></li></ul>",
-      "css": ".trust-grid { list-style: none; border-top: 1px solid rgba(255,255,255,0.2); } .trust-grid li { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.2); } .trust-grid span { color: var(--color-gray-light, #D9D9D9); }"
-    },
-    {
-      "name": "Testimonial Quote",
+      "name": "Senha Row",
       "kind": "card",
-      "description": "White paper block with a hairline. Content is illustrative placeholder pending authorized quotes.",
-      "html": "<blockquote><p>\"...\"</p><footer>— Cliente, Barcarena</footer></blockquote>",
-      "css": "blockquote { margin: 0; padding: 20px; background: var(--color-white, #FFFFFF); border: 1px solid var(--color-gray-light, #D9D9D9); border-radius: 2px; } footer { color: var(--color-gray, #666666); font-size: 0.9rem; }"
+      "refersTo": "senha-row",
+      "description": "A ruled service ticket on the board, with a lit numeral.",
+      "html": "<div class=\"ds-senha-row\"><span class=\"ds-senha-num\">01</span><strong>Tela e estética</strong><p>Troca de tela, troca apenas do vidro.</p></div>",
+      "css": ".ds-senha-row { display:grid; grid-template-columns:3rem 1fr; gap:14px; padding:22px 0; border-bottom:1px solid rgba(255,255,255,0.2); color:#FFFFFF; background:transparent; } .ds-senha-num { font:700 1.75rem ui-monospace, Menlo, Consolas, monospace; line-height:1; color:#75DD02; font-variant-numeric:tabular-nums; } .ds-senha-row strong { font:700 1.17rem ui-monospace, Menlo, Consolas, monospace; } .ds-senha-row p { margin:0; font-size:0.9rem; color:#D9D9D9; }"
     },
     {
-      "name": "Site Header",
+      "name": "Readout Input",
+      "kind": "input",
+      "refersTo": "senha-slip",
+      "description": "A ruled text field on the printed slip.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-model\">MODELO DO CELULAR</label><input class=\"ds-field\" id=\"ds-model\" type=\"text\" placeholder=\"Ex.: iPhone 12\">",
+      "css": ".ds-field-label { display:block; margin-bottom:6px; font:700 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:0.08em; text-transform:uppercase; color:#666666; } .ds-field { width:100%; min-height:44px; padding:6px 0; border:0; border-bottom:1px solid #D9D9D9; border-radius:0; background:transparent; color:#0C1014; font:400 1rem ui-monospace, Menlo, Consolas, monospace; caret-color:#0C1014; } .ds-field::placeholder { color:#666666; opacity:1; } .ds-field:focus-visible { outline:3px solid #0C1014; outline-offset:3px; border-bottom-color:#75DD02; }"
+    },
+    {
+      "name": "Rolling Ticker",
+      "kind": "custom",
+      "refersTo": "ink-field",
+      "description": "The live service line under the header; decorative and stopped under reduced motion.",
+      "html": "<div class=\"ds-ticker\" aria-hidden=\"true\"><span class=\"ds-ticker-tag\">NA BANCA</span><span>DIAGNÓSTICO E ORÇAMENTO GRÁTIS ·</span></div>",
+      "css": ".ds-ticker { display:flex; align-items:center; min-height:38px; padding:6px 0; overflow:hidden; border-bottom:1px solid rgba(117,221,2,0.28); color:#75DD02; font:700 0.72rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:0.1em; text-transform:uppercase; } .ds-ticker-tag { align-self:stretch; display:inline-flex; align-items:center; margin:-6px 0; padding:0 13px; background:#75DD02; color:#0C1014; }"
+    },
+    {
+      "name": "Ink Field Navigation",
       "kind": "nav",
-      "description": "Sticky white bar, 3px lime underline, 600-weight links, primary CTA at the right.",
-      "html": "<header class=\"site-header\"><nav class=\"site-nav\"><a href=\"#\">Serviços</a></nav><a class=\"btn btn-primary header-cta\" href=\"#\">Falar no WhatsApp</a></header>",
-      "css": ".site-header { position: sticky; top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 20px; background: var(--color-white, #FFFFFF); border-bottom: 3px solid var(--color-green, #75DD02); }"
+      "refersTo": "ink-field",
+      "description": "Dark sticky header with a lime bottom edge and monospace links.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#inicio\">INÍCIO</a><a href=\"#servicos\">SERVIÇOS</a></nav>",
+      "css": ".ds-nav { display:flex; flex-wrap:wrap; gap:20px; padding:10px 20px; background:#0C1014; border-bottom:3px solid #75DD02; } .ds-nav a { display:inline-flex; align-items:center; min-height:44px; color:#FFFFFF; font:600 0.78rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; } .ds-nav a:hover { color:#75DD02; } .ds-nav a:focus-visible { outline:3px solid #75DD02; outline-offset:3px; }"
     },
     {
       "name": "Sticky Mobile CTA",
-      "kind": "nav",
+      "kind": "custom",
       "refersTo": "sticky-cta",
-      "description": "Flat white bar below 768px with a 3px lime top edge; body reserves 5rem so it never covers content.",
-      "html": "<div class=\"mobile-cta\"><a class=\"btn btn-primary\" href=\"#\">Falar no WhatsApp</a></div>",
-      "css": ".mobile-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; padding: 8px 16px; background: var(--color-white, #FFFFFF); border-top: 3px solid var(--color-green, #75DD02); } @media (min-width: 768px) { .mobile-cta { display: none; } }"
+      "description": "Flat white bar with a lime top edge and one ink button, phones only.",
+      "html": "<div class=\"ds-sticky\"><a class=\"ds-btn-ink\" href=\"#\">FALAR NO WHATSAPP</a></div>",
+      "css": ".ds-sticky { position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; padding:8px 16px calc(8px + env(safe-area-inset-bottom, 0px)); background:#FFFFFF; border-top:3px solid #75DD02; } @media (min-width:768px) { .ds-sticky { display:none; } }"
     }
   ],
   "narrative": {
-    "northStar": "O Painel da Banca",
-    "overview": "The page behaves like the order board behind a neighborhood repair counter: a painted near-black surface where every repair front is a numbered service ticket, and where the visitor can open their own ticket in one step. The board is the world's material, not a picture pasted onto a landing page. A visitor recognizes the counter before reading a sentence, reads six ticketed services at a glance, and acts on a lime ticket button. This replaces the earlier workshop-sign world; the pinned palette is unchanged, while composition, components and material are replaced.",
+    "northStar": "O Painel de Senhas Vivo (The Live Ticket Board)",
+    "overview": "The page behaves like the illuminated service panel behind a neighborhood repair counter: a near-black dot-matrix field where six senhas are called in order and where the visitor composes their own senha in one step. The board is the material of the page, not a picture pasted onto a landing page. A visitor recognizes a working counter before reading a sentence, reads six ticketed repair fronts at a glance, and acts on a lime action that composes a real WhatsApp message. This replaced the earlier Bench Board world. The palette is unchanged because the client pinned the logo's lime, white, black and gray; the field, type voices, component vocabulary and motion are replaced. Hierarchy comes from the readout type, lit lime numerals, ruled rows and the rolling line, never from shadows, icon tiles, gradients or a gallery of equal marketing cards. The system is live, direct and legible: trust is shown with a free quote, a real address, hours, a phone number and six named repair fronts.",
     "keyCharacteristics": [
-      "The ink board is the dominant surface; white paper tickets sit on it like jobs clipped to a counter.",
-      "Lime marks an action, an edge, or a ticket identity — never a paragraph.",
-      "A two-field ticket in the first viewport composes the WhatsApp message; the action works, not just points.",
-      "State is a word, never a color alone.",
-      "Flat by default, one authored reveal moment, no invented photography."
+      "The dot-matrix ink field is the dominant surface; a printed white senha slip carries the working ticket on it.",
+      "Lime is emitted light: lit text, senha numerals, the action and the two 3px edges, never a paragraph.",
+      "A rolling ticker, a senha state flip and a scroll-linked rail give the board one motion grammar.",
+      "Readout type is a monospace system stack; sentences stay in the prose system stack.",
+      "Flat by default, no invented photography, and verifiable facts instead of stand-in proof."
     ],
     "rules": [
-      { "name": "The Signal Rule", "body": "Lime marks an action, an edge, or a ticket identity. Lime filling space for emphasis is wrong.", "section": "colors" },
-      { "name": "The Board Rule", "body": "Dark surfaces carry working material — tickets, facts, the close. Explanatory paragraphs stay on paper.", "section": "colors" },
-      { "name": "The Two Weights Rule", "body": "700 for headings, buttons, labels and numerals; 600 for nav links; 400 for sentences.", "section": "typography" },
-      { "name": "The No-Webfont Rule", "body": "Typography ships as a system stack unless a measured benefit justifies a hosted face.", "section": "typography" },
+      { "name": "The Signal Rule", "body": "Lime marks light, an edge or a senha identity. Lime filling space for emphasis is wrong.", "section": "colors" },
+      { "name": "The Printed Rule", "body": "Long reading stays on paper; working material and facts stay on the lit field.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Readouts use the monospace stack; sentences use the prose stack. A long passage never goes uppercase.", "section": "typography" },
+      { "name": "The System Stack Rule", "body": "Both voices ship as system stacks; no hosted face and no font request on a phone in a hurry.", "section": "typography" },
       { "name": "The 70rem Bench Rule", "body": "Nothing text-bearing is wider than 70rem; full-bleed is background color only.", "section": "layout" },
       { "name": "The 360px Floor Rule", "body": "The page holds at 360px with no horizontal scroll; every interactive target is at least 44px tall.", "section": "layout" },
-      { "name": "The Flat-By-Default Rule", "body": "No shadows anywhere; depth is tonal.", "section": "elevation" },
-      { "name": "The Edge Rule", "body": "Accent is a single edge; lime chips mark ticket identity, not decoration.", "section": "shapes" }
+      { "name": "The Flat-By-Default Rule", "body": "If an element needs a shadow to be understood, fix the spacing or the band instead.", "section": "elevation" },
+      { "name": "The Edge Rule", "body": "Accent is a single edge: 3px under the header, 3px above the sticky bar.", "section": "shapes" }
     ],
     "dos": [
-      "Do keep lime to ≤10% of a viewport: buttons, ticket chips, edges, focus on dark.",
-      "Do keep the ink board behind working material and long prose on paper.",
-      "Do use 44px minimum for every button, link, input, and menu toggle.",
+      "Do keep lime to ≤10% of a viewport: lit text, senha numerals, the action, the edges and focus on dark.",
+      "Do keep the ink dot-matrix field behind working material and long prose on paper.",
+      "Do give every button, link, input and menu toggle at least 44px.",
       "Do keep the radius split: 2px paper, 4px panels, 6px controls.",
-      "Do show state as a word or stamp, never as color alone.",
-      "Do keep text on lime as ink; lime text on white fails AA.",
-      "Do mark stand-in content as illustrative in code and in the UI.",
+      "Do show the senha state once, as a word, on the visitor's own slip.",
+      "Do keep text on lime as ink (#0C1014); lime text on white fails AA.",
+      "Do use verifiable facts instead of stand-in social proof.",
       "Do keep the WhatsApp action within reach on every phone viewport.",
       "Do author every size and radius as a token."
     ],
     "donts": [
       "Don't introduce the generic repair-shop template: corporate blue, stock icons, purple gradients, 3D illustrations.",
       "Don't turn the page into a store: no cart, no struck-through prices, no discount badges, no carousels.",
-      "Don't add glassmorphism, glowing borders, or animation on every element.",
-      "Don't add shadows to tickets, quotes, panels, or the header.",
-      "Don't outline a ticket in lime on all four sides.",
-      "Don't introduce a webfont, a second family, or weights outside 400/600/700.",
+      "Don't add glassmorphism, glowing borders or an effect on every element.",
+      "Don't add shadows to the slip, rows, panels or header.",
+      "Don't outline a senha in lime on all four sides or add a one-sided accent stripe.",
+      "Don't set long passages in uppercase; the readout voice is for short labels and facts.",
       "Don't use (91) 98524-2860 (printed in the logo art) as a contact; only (91) 99345-5018.",
-      "Don't present the illustrative testimonials as real customer proof."
+      "Don't publish customer quotes without the speaker's authorization."
     ]
   }
 }

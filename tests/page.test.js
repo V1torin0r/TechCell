@@ -6,6 +6,7 @@ import { buildWhatsAppUrl, buildPhoneUrl } from "../assets/js/contact.js";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 const HANDSHAKE = "Olá! Vim pelo site da TechCell. Modelo: ___. Problema: ___. Posso mandar uma foto.";
+const whatsappAnchors = html.match(/<a\b[^>]*href="https:\/\/wa\.me\/[^"]+"[^>]*>/g) ?? [];
 
 test("page declares pt-BR", () => assert.match(html, /<html[^>]*lang="pt-BR"/));
 
@@ -18,7 +19,11 @@ test("meta description mentions Barcarena", () => {
 });
 
 test("address is present verbatim", () => {
-  assert.ok(html.includes("R. Olímpio Rodrigues, 943 - Barcarena, PA - CEP 68445-000"));
+  assert.ok(html.includes("Jerônimo Pimentel, 1215 - Barcarena, PA - CEP 67400-212"));
+  assert.ok(html.includes('"streetAddress": "Jerônimo Pimentel, 1215"'));
+  assert.ok(html.includes('"postalCode": "67400-212"'));
+  assert.ok(html.includes("query=Jer%C3%B4nimo+Pimentel,+1215,+Barcarena,+PA"));
+  assert.ok(!html.includes("Olímpio Rodrigues"));
 });
 
 test("hours are present", () => {
@@ -58,14 +63,35 @@ test("map search link is present", () => {
   assert.match(html, /https:\/\/www\.google\.com\/maps\/search/);
 });
 
-test("testimonials are marked as placeholders", () => {
-  assert.match(html, /PLACEHOLDER[\s\S]{0,120}depoimento/i);
+test("hero offers a secondary call path and keeps the sticky CTA secondary", () => {
+  assert.match(html, /class="os-call" href="tel:\+5591993455018"/);
+  assert.match(html, /class="btn btn-ink"[^>]*data-wa-cta/);
+  assert.match(html, /id="cta-status"[^>]*role="status"/);
+  assert.match(html, /class="os-ticket[^"]*" role="region" aria-labelledby="os-ticket-title"/);
+  assert.match(html, /data-wa-cta data-wa-ticket/);
 });
 
-test("logo has a non-empty alt", () => assert.match(html, /<img[^>]+alt="[^"]+"/));
+test("social proof is verifiable, not invented", () => {
+  assert.match(html, /<section id="prova" class="proof">/);
+  assert.match(html, /Prova que dá para conferir/);
+  assert.ok(!html.includes("PLACEHOLDER"));
+  assert.ok(!html.includes("O que dizem os clientes"));
+  assert.ok(!/— Cliente, Barcarena/.test(html));
+});
+
+test("no repeated or illustrative ticket states", () => {
+  assert.ok(!html.includes("Atendimento aberto"));
+  assert.ok(!html.includes("Em análise"));
+  assert.ok(!html.includes("ticket-state"));
+});
+
+test("logo has a non-empty alt and a wordmark lockup", () => {
+  assert.match(html, /<img[^>]+alt="[^"]+"/);
+  assert.match(html, /class="brand-wordmark"/);
+});
 
 test("section ids exist", () => {
-  for (const id of ["inicio", "servicos", "produtos", "confianca", "depoimentos", "contato"])
+  for (const id of ["inicio", "servicos", "produtos", "confianca", "prova", "contato"])
     assert.ok(html.includes(`id="${id}"`), `missing: ${id}`);
 });
 
@@ -89,17 +115,22 @@ test("JS-active class is set before render", () => {
 });
 
 test("every WhatsApp href matches the builder output", () => {
-  const hrefs = html.match(/href="https:\/\/wa\.me\/[^"]+"/g) ?? [];
-  assert.ok(hrefs.length > 0);
-  const expected = buildWhatsAppUrl(HANDSHAKE);
-  for (const h of hrefs) assert.equal(h.slice(6, -1), expected);
+  assert.ok(whatsappAnchors.length >= 5, "expected the header, ticket, products, contact and sticky CTAs");
+  for (const anchor of whatsappAnchors) {
+    const href = anchor.match(/href="([^"]+)"/)[1];
+    assert.equal(href, buildWhatsAppUrl(HANDSHAKE));
+  }
+});
+
+test("every WhatsApp CTA opts into the shared ticket message", () => {
+  assert.ok(whatsappAnchors.length >= 5);
+  for (const anchor of whatsappAnchors) assert.match(anchor, /data-wa-cta/);
 });
 
 test("WhatsApp prefill asks for the model, the problem and a photo", () => {
-  const hrefs = html.match(/href="https:\/\/wa\.me\/[^"]+"/g) ?? [];
-  assert.ok(hrefs.length >= 4, "expected the sticky mobile CTA to add a fourth WhatsApp link");
-  for (const h of hrefs) {
-    const text = decodeURIComponent(new URL(h.slice(6, -1)).searchParams.get("text") ?? "");
+  for (const anchor of whatsappAnchors) {
+    const href = anchor.match(/href="([^"]+)"/)[1];
+    const text = decodeURIComponent(new URL(href).searchParams.get("text") ?? "");
     assert.match(text, /modelo/i);
     assert.match(text, /problema/i);
     assert.match(text, /foto/i);
@@ -120,9 +151,19 @@ test("every phone href matches the builder output", () => {
   for (const h of hrefs) assert.equal(h.slice(6, -1), buildPhoneUrl());
 });
 
-test("structured data and keywords are present", () => {
+test("ticket fields are bounded and described by the error", () => {
+  assert.match(html, /id="os-model"[^>]*maxlength="120"[^>]*aria-describedby="os-error"/);
+  assert.match(html, /id="os-problem"[^>]*maxlength="300"[^>]*aria-describedby="os-error"/);
+  assert.match(html, /id="os-error"[^>]*role="alert"/);
+  assert.match(html, /id="os-preview"[^>]*hidden/);
+});
+
+test("structured data describes a cell-phone repair store in Barcarena", () => {
   assert.match(html, /application\/ld\+json/);
-  assert.match(html, /"@type":\s*"AutoRepair"/);
+  assert.match(html, /"@type":\s*"ElectronicsStore"/);
+  assert.match(html, /"areaServed"/);
+  assert.match(html, /"Barcarena"/);
+  assert.match(html, /"sameAs":\s*\["https:\/\/www\.instagram\.com\/techcell_ofc1\/"\]/);
   assert.match(html, /"openingHours"/);
   assert.match(html, /<meta name="keywords"/);
 });

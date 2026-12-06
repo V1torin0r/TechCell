@@ -1,6 +1,6 @@
 ---
 name: TechCell
-description: Assistência técnica de celulares em Barcarena/PA — página única, painel de ordens de serviço sobre tinta.
+description: Assistência técnica de celulares em Barcarena/PA — página única, painel de senhas iluminado sobre campo de matriz de pontos.
 colors:
   signal-lime: "#75DD02"
   workshop-ink: "#0C1014"
@@ -10,58 +10,67 @@ colors:
   paper-tint: "#F7F8F5"
 typography:
   display:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
     fontSize: "clamp(2rem, 7vw, 3.4rem)"
     fontWeight: 700
-    lineHeight: 1.15
+    lineHeight: 1.03
+    letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.15
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
     fontSize: "1.17rem"
     fontWeight: 700
     lineHeight: 1.15
   lead:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "1.1rem"
     fontWeight: 400
     lineHeight: 1.5
   body:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
     fontSize: "0.8rem"
     fontWeight: 700
     lineHeight: 1.5
-    letterSpacing: "0.08em"
+    letterSpacing: "0.1em"
+  readout:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "0.1em"
+  control:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
+    fontSize: "0.85rem"
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "0.04em"
+  small:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 400
+    lineHeight: 1.5
   queueNumeral:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1
   ticketNumeral:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
     fontSize: "1.75rem"
     fontWeight: 700
-    lineHeight: 1.1
-  quote:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
-    fontSize: "1.05rem"
-    fontWeight: 400
-    lineHeight: 1.5
-  small:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
-    fontSize: "0.9rem"
-    fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1
   compactBody:
-    fontFamily: "Segoe UI, Roboto, Arial, sans-serif"
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
@@ -76,37 +85,43 @@ spacing:
   lg: "1.25rem"
   xl: "1.5rem"
   "2xl": "2rem"
-  section: "3.5rem"
+  section: "4rem"
 components:
   button-primary:
     backgroundColor: "{colors.signal-lime}"
     textColor: "{colors.workshop-ink}"
+    typography: "{typography.control}"
     rounded: "{rounded.control}"
     padding: "12px 20px"
     height: "44px"
   button-secondary:
     backgroundColor: "transparent"
     textColor: "{colors.paper-white}"
-    border: "1px solid {colors.paper-white}"
+    typography: "{typography.control}"
     rounded: "{rounded.control}"
     padding: "12px 20px"
     height: "44px"
-  os-ticket:
-    backgroundColor: "{colors.paper-white}"
-    textColor: "{colors.workshop-ink}"
-    rounded: "{rounded.panel}"
-    padding: "24px"
-  service-ticket:
-    backgroundColor: "{colors.paper-white}"
-    textColor: "{colors.workshop-ink}"
-    border: "1px solid {colors.bench-line}"
-    rounded: "{rounded.paper}"
-    padding: "20px"
-  board:
+  button-ink:
     backgroundColor: "{colors.workshop-ink}"
     textColor: "{colors.paper-white}"
-    rounded: "{rounded.panel}"
-    padding: "32px 20px"
+    typography: "{typography.control}"
+    rounded: "{rounded.control}"
+    padding: "12px 20px"
+    height: "44px"
+  senha-slip:
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.workshop-ink}"
+    rounded: "{rounded.paper}"
+    padding: "24px"
+  senha-row:
+    backgroundColor: "transparent"
+    textColor: "{colors.paper-white}"
+    rounded: "{rounded.paper}"
+    padding: "22px 0"
+  ink-field:
+    backgroundColor: "{colors.workshop-ink}"
+    textColor: "{colors.paper-white}"
+    padding: "48px 20px"
   sticky-cta:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.workshop-ink}"
@@ -118,20 +133,20 @@ components:
 
 ## Overview
 
-**Creative North Star: "O Painel da Banca" (The Bench Board).**
+**Creative North Star: "O Painel de Senhas Vivo" (The Live Ticket Board).**
 
-The page behaves like the order board behind a neighborhood repair counter: a painted near-black surface where every repair front is a numbered service ticket, and where the visitor can open their own ticket in one step. The board is the world's material, not a picture pasted onto a landing page. A visitor recognizes the counter before they read a sentence, reads six ticketed services at a glance, and acts on a lime ticket button.
+The page behaves like the illuminated service panel behind a neighborhood repair counter: a near-black dot-matrix field where six senhas are called in order and where the visitor composes their own senha in one step. The board is the material of the page, not a picture pasted onto a landing page. A visitor recognizes a working counter before reading a sentence, reads six ticketed repair fronts at a glance, and acts on a lime action that composes a real WhatsApp message.
 
-This replaces the earlier "workshop sign" world. The palette is unchanged because the client pinned the logo's lime, white, black and gray; the composition, component vocabulary, and material are replaced. Hierarchy comes from scale, weight, and the board's ruled rows — not from shadows, icon tiles, gradients, or a gallery of equal marketing cards. Type is one system stack, so the page loads instantly for a visitor on a phone in a hurry.
+This replaced the earlier "Bench Board" world. The palette is unchanged because the client pinned the logo's lime, white, black and gray; the field, type voices, component vocabulary and motion are replaced. Hierarchy comes from the readout type, lit lime numerals, ruled rows and the rolling line — never from shadows, icon tiles, gradients or a gallery of equal marketing cards.
 
-The system is **direct, legible, and working**. It is built for someone worried about a broken phone, not for a design audience: trust is shown with a free quote, a real address, hours, a phone number, and six named repair fronts.
+The system is **live, direct and legible**. It is built for someone worried about a broken phone, not for a design audience: trust is shown with a free quote, a real address, hours, a phone number and six named repair fronts.
 
-**Key characteristics:**
-- The ink board is the dominant surface; white paper tickets sit on it like jobs clipped to a counter.
-- Lime marks a ticket number, an action, and an edge — never a paragraph.
-- A two-field ticket in the first viewport composes the WhatsApp message; the action works, not just points.
-- State is a word ("Atendimento aberto", "Em análise"), never a color alone.
-- Flat by default, one authored reveal moment, no invented photography.
+**Key Characteristics:**
+- The dot-matrix ink field is the dominant surface; a printed white senha slip carries the working ticket on it.
+- Lime is emitted light: lit text, senha numerals, the action and the two 3px edges — never a paragraph.
+- A rolling ticker, a senha state flip and a scroll-linked rail give the board one motion grammar.
+- Readout type is a monospace system stack; sentences stay in the prose system stack.
+- Flat by default, no invented photography, and verifiable facts instead of stand-in proof.
 
 ## Colors
 
@@ -139,58 +154,59 @@ The palette is a binding client constraint: the logo's lime, white, black and gr
 
 ### Primary
 
-- **Lime de Sinalização** (`#75DD02`): fills primary buttons, the ticket-number chips, the header underline, the sticky bar's top edge, the skip link, and focus rings on dark surfaces. Never body text on white — that fails AA. Held to ≤10% of any viewport.
+- **Luz de Sinalização** (`#75DD02`): emitted light on the ink field — lit words, senha numerals, the dot-matrix strip, the rolling ticker, the primary action, the 3px header and sticky-bar edges, the skip link and focus rings on dark. Never body text on white (fails AA). Held to ≤10% of any viewport.
 
 ### Secondary
 
-- **Preto de Oficina** (`#0C1014`): the painted board behind the hero, the guarantees, the service tickets, and the contact close; text on lime; near-black rather than pure black.
+- **Preto de Oficina** (`#0C1014`): the field behind the hero, the guarantees, the six senhas, the contact close and the footer; text on lime; near-black rather than pure black.
 
 ### Neutral
 
-- **Branco Papel** (`#FFFFFF`): the page canvas and every ticket.
-- **Cinza Grafite** (`#666666`): supporting prose on paper.
-- **Cinza de Bancada** (`#D9D9D9`): 1px hairlines on tickets and quotes; secondary text on ink.
-- **Papel Esverdeado** (`#F7F8F5`): the accessories band, separating it without a border.
+- **Branco Papel** (`#FFFFFF`): the printed senha slip, the proof section and the reading surfaces.
+- **Cinza Grafite** (`#666666`): supporting prose on paper and field labels on the slip.
+- **Cinza de Bancada** (`#D9D9D9`): 1px hairlines on paper and secondary text on ink.
+- **Papel Esverdeado** (`#F7F8F5`): the accessories band and the blocked-CTA message.
 
-### Named rules
+### Named Rules
 
-**The Signal Rule.** Lime marks an action, an edge, or a ticket identity. Lime filling space for emphasis is wrong.
+**The Signal Rule.** Lime marks light, an edge or a senha identity. Lime filling space for emphasis is wrong.
 
-**The Board Rule.** Dark surfaces carry the working material — tickets, facts, the close. Explanatory paragraphs stay on paper.
+**The Printed Rule.** Long reading stays on paper; working material and facts stay on the lit field.
 
 ## Typography
 
-**Display and body:** "Segoe UI" with Roboto, Arial, sans-serif. No webfont: no network request, no layout shift, native feel on the audience's phones.
+**Readout voice:** a monospace system stack (`ui-monospace`, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace) for the display line, section headings, senha numerals, the ticker, labels, buttons and every measured fact. **Prose voice:** a sans system stack (`system-ui`, -apple-system, Segoe UI, Roboto, Arial, sans-serif) for sentences. No webfont: no network request, no layout shift, native feel on the audience's phones.
 
-**Character:** weight and scale carry personality — 700 for headings, ticket numbers, buttons, and stamped labels; 600 for nav links; 400 for anything read as a sentence. No 300, 500, or 800.
+**Character:** the readout voice is squared and tabular, like type on a service display; the prose voice is neutral and quick. Weight carries hierarchy — 700 for display, headings, senhas, labels and buttons; 600 for navigation; 400 for sentences. No 300, 500 or 800.
 
 ### Hierarchy
 
-- **Display** (700, `clamp(2rem, 7vw, 3.4rem)`, 1.15, tracking −0.03em): the hero `h1` only.
+- **Display** (700, `clamp(2rem, 7vw, 3.4rem)`, 1.03, tracking −0.04em): the hero `h1` only; the highlighted place name is lime with a 3px underline.
 - **Headline** (700, 1.5rem): section `h2`.
-- **Ticket number** (700, 1.75rem, tabular numerals): the lime chip on each service ticket.
+- **Ticket number** (700, 1.75rem, tabular numerals): the lit senha numeral on each service row.
 - **Queue number** (700, 1.5rem, tabular numerals): the three example jobs in the first viewport.
-- **Title** (700, 1.17rem): `h3` on tickets and contact items.
-- **Label** (700, 0.8rem, uppercase, 0.08em tracking): stamped field names and states.
+- **Title** (700, 1.17rem): `h3` on senha rows and contact items.
+- **Label** (700, 0.8rem, uppercase, 0.1em tracking): stamped field names and the senha slip's state.
+- **Readout** (700, 0.72rem, uppercase, 0.1em): ticker, status line and hero metadata.
+- **Control** (700, 0.85rem, uppercase, 0.04em): button and inline-link labels.
 - **Lead** (400, 1.1rem, 1.5): the hero sentence, capped at 38rem.
-- **Body** (400, 1rem, 1.5): prose; 15px below 640px.
-- **Quote** (400, 1.05rem) and **Small** (400, 0.9rem): testimonials and attributions.
+- **Body** (400, 1rem, 1.5): prose; 15px below 640px. Headings are balanced and paragraphs use `text-wrap: pretty`.
 
 Every size is a `--size-*` token; no role inherits a browser default.
 
-### Named rules
+### Named Rules
 
-**The Two Weights Rule.** 700 for headings, buttons, labels and numerals; 600 for nav links; 400 for sentences.
+**The Two Voices Rule.** Readouts use the monospace stack; sentences use the prose stack. A long passage never goes uppercase.
 
-**The No-Webfont Rule.** Typography ships as a system stack unless a measured benefit justifies a hosted face.
+**The System Stack Rule.** Both voices ship as system stacks; no hosted face and no font request on a phone in a hurry.
 
 ## Layout
 
-A single-column flow that becomes a two-column hero and three-column ticket grid at 768px. Content caps at **70rem**, prose at **46rem**, hero lead at **38rem**. Sections carry `3.5rem` vertical and `1.25rem` horizontal padding (`2.75rem`/`1rem` below 640px). Anchored sections reserve `5rem` under the sticky header; below 768px the page reserves `5rem` of bottom padding for the sticky CTA.
+A single-column flow that becomes a two-column hero and a vertical senha board at 768px. Content caps at **70rem**, prose at **48rem**, hero lead at **38rem**, the example queue at **40rem** and the proof ledger at **48rem**. Sections carry `4rem` vertical and `1.25rem` horizontal padding (`3rem`/`1rem` below 640px). Anchored sections reserve `7rem` under the sticky header and ticker; below 768px the page reserves `5rem` of bottom padding for the sticky CTA. The ink field paints a 6px dot-matrix grid; the rolling ticker sits directly under the header.
 
-Breakpoints are behavioral: **640px** tightens spacing and body type; **768px** reveals horizontal nav and the header CTA, hides the menu toggle and sticky bar, and switches grids.
+Breakpoints are behavioral: **640px** tightens spacing and body type; **768px** reveals horizontal nav, the status line and header CTA, hides the toggle and sticky bar, and switches the hero to two columns with the six-senha summary at the right.
 
-### Named rules
+### Named Rules
 
 **The 70rem Bench Rule.** Nothing text-bearing is wider than 70rem; full-bleed is background color only.
 
@@ -198,71 +214,71 @@ Breakpoints are behavioral: **640px** tightens spacing and body type; **768px** 
 
 ## Elevation & Depth
 
-Flat. Depth is tonal: ink board, white paper, barely-green accessories band. No shadows anywhere in the system.
+Flat. Depth is tonal and luminous: the dot-matrix ink field, the printed white slip, the barely-green accessories band. No shadows anywhere in the system.
 
 **The Flat-By-Default Rule.** If an element needs a shadow to be understood, fix the spacing or the band instead.
 
 ## Shapes
 
-Three radii: **2px** on paper tickets and quote blocks, **4px** on the ticket form and the service board, **6px** on controls. Corners are nearly square — a form or a ticket, not a soft marketing card. Hairlines and ruled rows define containers; lime never outlines a box on all four sides.
+Paper corners are nearly square: **2px** on the senha slip, **4px** on panels, **6px** on controls. Hairlines and ruled rows define containers. The slip carries a 6px row of lime LED dots at its top edge; lime never outlines a box on all four sides and no colored bar runs down one side of a box.
 
-**The Edge Rule.** Accent is a single edge: 3px under the header, 3px above the sticky bar. Lime chips mark ticket identity, not decoration.
+**The Edge Rule.** Accent is a single edge: 3px under the header, 3px above the sticky bar.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** 6px radius, 44px minimum height, 12px 20px padding, bold label.
-- **Primary:** lime fill, ink text — the ticket action, header CTA, contact CTA, sticky bar.
+- **Shape:** 6px radius, 44px minimum height, 12px 20px padding, uppercase bold readout label, optional CSS-drawn chevron.
+- **Primary:** lime fill, ink text — the senha action, header CTA and contact CTA.
 - **Secondary:** transparent with a 1px white border and white text on ink — the phone call.
-- **Hover / Focus:** 1px lift and 5% dim over 120ms; focus is a 3px ring offset 3px (ink on paper, lime on ink).
-- No tertiary or ghost variant exists.
+- **Ink:** ink fill, white text — the sticky mobile bar.
+- **Hover / Focus:** color only, a 6% dim over 120ms with no lift; focus is a 3px ring offset 3px (ink on paper, lime on ink).
 
-### Order ticket (signature, first viewport)
+### Senha slip (signature, first viewport)
 
-A white panel on the ink board: a stamped uppercase label, two labeled text fields with underline rules, a full-width lime action, and a one-line note about free diagnosis and authorization. With JavaScript, the fields write the model and problem into the WhatsApp message; without it, the fields hide and the same link works with editable placeholders.
+A printed white panel on the lit field: a 6px LED-dot strip, a stamped uppercase label and a single state word ("Aguardando" / "Senha pronta"), two ruled fields with the readout voice, a composed-message preview, a full-width lime action and a one-line note about free diagnosis and authorization. With JavaScript the fields write the model and problem into every WhatsApp CTA, show the message before sending, block an empty ticket with an inline error and flip the state once. Without it the fields hide and the same link works with editable placeholders.
 
-### Service ticket (signature, board)
+### Senha row (signature, board)
 
-A white paper ticket on the ink board: a lime number chip, an `h3` service name, a short description, and a ruled state line ("Atendimento aberto"). Six tickets, numbered 01–06, cover the six real service fronts. Number and state are information, not decoration.
+A ruled row on the ink field: a lit lime numeral, a monospace service name, a short prose description and a small CSS chevron. Six rows numbered 01–06 cover the six real service fronts. A 2px rail beside the list fills with scroll progress; the numeral is identity, not a repeated status stamp. On desktop the first viewport also carries a compact six-senha summary at the right.
 
-### Guarantee row
+### Rolling ticker
 
-Four facts on the ink band, separated by hairlines, each a bold claim with a short explanation in `#D9D9D9`.
+A 38px strip under the header: a lime "Na banca" tag and a slow horizontal loop of short real service names. It is decorative (`aria-hidden`) and stops under reduced-motion; the same facts appear in the page body.
 
-### Testimonial quote
+### Proof ledger
 
-White paper block, 1px hairline, 2px radius. The current quotes are illustrative placeholders, marked in the HTML and stated in the section copy; they are not customer proof until authorized real quotes replace them.
+A ruled list of verifiable facts — address, hours, phone, years in business and Instagram — on paper, with hairline separations instead of cards. Stand-in testimonials are never substituted; a quote returns only with an authorized real statement.
 
 ### Navigation
 
-White sticky bar with a 3px lime bottom edge, 44px logo, 600-weight links, lime CTA on the right. Below 768px the links collapse into a toggled vertical list; the CTA moves to the hero and the sticky bar.
+Dark sticky header with a 3px lime bottom edge, a fixed logo on a paper chip, a monospace TechCell wordmark, the hours status line and lime CTA on the right. Below 768px links collapse into a toggled vertical list that closes on selection, Escape or an outside click.
 
 ### Sticky mobile CTA
 
-Flat white bar below 768px with a 3px lime top edge and one full-width primary button; hidden above it. The page reserves room so it never covers the footer.
+Flat white bar below 768px with a 3px lime top edge and one full-width ink button; hidden above it. The page reserves room so it never covers the footer.
 
 ## Do's and Don'ts
 
 ### Do
 
-- Do keep lime to ≤10% of a viewport: buttons, ticket chips, edges, focus on dark.
-- Do keep the ink board behind working material and long prose on paper.
-- Do use 44px minimum for every button, link, input, and menu toggle.
-- Do keep the radius split: 2px paper, 4px panels, 6px controls.
-- Do show state as a word or stamp, never as color alone.
-- Do keep text on lime as ink (`#0C1014`); lime text on white fails AA.
-- Do mark stand-in content (testimonials) as illustrative in code and in the UI.
-- Do keep the WhatsApp action within reach on every phone viewport.
-- Do author every size and radius as a token.
+- **Do** keep lime to ≤10% of a viewport: lit text, senha numerals, the action, the edges and focus on dark.
+- **Do** keep the ink dot-matrix field behind working material and long prose on paper.
+- **Do** give every button, link, input and menu toggle at least 44px.
+- **Do** keep the radius split: 2px paper, 4px panels, 6px controls.
+- **Do** show the senha state once, as a word, on the visitor's own slip.
+- **Do** keep text on lime as ink (`#0C1014`); lime text on white fails AA.
+- **Do** use verifiable facts instead of stand-in social proof.
+- **Do** keep the WhatsApp action within reach on every phone viewport.
+- **Do** author every size and radius as a token.
 
 ### Don't
 
-- Don't introduce the generic repair-shop template: corporate blue, stock icons, purple gradients, 3D illustrations.
-- Don't turn the page into a store: no cart, no struck-through prices, no discount badges, no carousels.
-- Don't add glassmorphism, glowing borders, or animation on every element.
-- Don't add shadows to tickets, quotes, panels, or the header.
-- Don't outline a ticket in lime on all four sides.
-- Don't introduce a webfont, a second family, or weights outside 400/600/700.
-- Don't use `(91) 98524-2860` (printed in the logo art) as a contact; only `(91) 99345-5018`.
-- Don't present the illustrative testimonials as real customer proof.
+- **Don't** introduce the generic repair-shop template: corporate blue, stock icons, purple gradients, 3D illustrations.
+- **Don't** turn the page into a store: no cart, no struck-through prices, no discount badges, no carousels.
+- **Don't** add glassmorphism, glowing borders or an effect on every element.
+- **Don't** add shadows to the slip, rows, panels or header.
+- **Don't** outline a senha in lime on all four sides or add a one-sided accent stripe.
+- **Don't** set long passages in uppercase; the readout voice is for short labels and facts.
+- **Don't** use `(91) 98524-2860` (printed in the logo art) as a contact; only `(91) 99345-5018`.
+- **Don't** publish customer quotes without the speaker's authorization.
