@@ -1278,15 +1278,14 @@ input {
   color: var(--color-gray);
 }
 
-.page-kicker,
-.eyebrow {
-  margin: 0 0 0.75rem;
+.hero-display {
+  margin: 0 0 1rem;
   font-family: var(--font-led);
-  font-size: var(--size-readout);
+  font-size: clamp(1.8rem, 5vw, 3rem);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-gray);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  max-width: 18ch;
 }
 
 .glass-page .hero-inner {
@@ -1337,7 +1336,7 @@ input {
 
 .comparator-column--featured {
   border-color: var(--color-green);
-  border-width: 2px;
+  border-width: 3px;
 }
 
 .comparator-label {
@@ -1364,7 +1363,8 @@ input {
   gap: 0.75rem;
 }
 
-.comparator-list li {
+.comparator-list li,
+.comparator-row {
   display: grid;
   gap: 0.2rem;
   padding-top: 0.75rem;
@@ -1533,6 +1533,7 @@ input {
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::marker { content: ""; }
 .faq-item summary::after {
   content: "+";
   flex: none;
