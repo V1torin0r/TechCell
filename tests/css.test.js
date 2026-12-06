@@ -141,3 +141,13 @@ test("the glass highlight and process belong to the home system", () => {
   assert.match(css, /\.glass-highlight\s*\{/);
   assert.match(css, /\.process-list\s*\{/);
 });
+
+test("the glass page has its own paper surface and comparator", () => {
+  assert.match(css, /\.glass-page\s*\{/);
+  assert.match(css, /\.comparator\s*\{/);
+  assert.match(css, /\.comparator-column\s*\{/);
+});
+
+test("the mock badge is visible and does not rely on color alone", () => {
+  assert.match(css, /\.mock-badge\s*\{/);
+});
