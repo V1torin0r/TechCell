@@ -81,3 +81,13 @@ Known absences future work must not fabricate: no real customer testimonials, no
 - Mobile-first, readable at 360px, with touch targets of at least 44px.
 - Keyboard-operable navigation and contact actions, visible focus, a skip link, semantic landmarks, and non-empty alt text.
 - Content must remain usable with JavaScript disabled; scripts are progressive enhancement only.
+
+## Diferencial principal (troca de vidro)
+- A única assistência de Barcarena que faz **troca só do vidro** quando o display e o touch continuam funcionando.
+- Comparativo honesto: quando o módulo está danificado, a solução é a troca de tela (serviço que a TechCell também faz).
+- A página dedicada é `troca-de-vidro.html`; a home (`index.html`) é a vitrine da marca.
+
+## Política de conteúdo
+- Real onde existe fato; mock só onde falta prova.
+- Mock marcado com `data-mock`, listado em `content/mocks.json` e bloqueado por `npm run release:check`.
+- Sem analytics, sem cookies, sem requisição externa, sem depoimento/foto/preço inventado.

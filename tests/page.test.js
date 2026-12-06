@@ -90,9 +90,26 @@ test("logo has a non-empty alt and a wordmark lockup", () => {
   assert.match(html, /class="brand-wordmark"/);
 });
 
-test("section ids exist", () => {
-  for (const id of ["inicio", "servicos", "produtos", "confianca", "prova", "contato"])
+test("the home carries the new section map", () => {
+  for (const id of ["inicio", "vidro", "servicos", "como-funciona", "confianca", "prova", "produtos", "contato"]) {
     assert.ok(html.includes(`id="${id}"`), `missing: ${id}`);
+  }
+});
+
+test("the home links to the glass page and states the Barcarena claim", () => {
+  assert.match(html, /href="troca-de-vidro\.html"/);
+  assert.match(html, /A única assistência de Barcarena que troca só o vidro/);
+});
+
+test("the home explains the four-step process", () => {
+  for (const step of ["Você conta o problema", "Diagnóstico e orçamento gratuitos", "Você autoriza", "Reparo com garantia"]) {
+    assert.ok(html.includes(step), `missing step: ${step}`);
+  }
+});
+
+test("the old marquee is gone from the home", () => {
+  assert.ok(!html.includes("ticker-track"));
+  assert.ok(!html.includes("ticker-window"));
 });
 
 test("head has og tags", () => {

@@ -8,8 +8,9 @@
   --color-paper-tint: #F7F8F5;
 
   /* One authored type ramp; no role is left to the user-agent default. */
-  --size-display: clamp(2rem, 7vw, 3.4rem);
+  --size-display: clamp(2.25rem, 8vw, 4.5rem);
   --size-headline: 1.5rem;
+  --size-feature: clamp(1.6rem, 5vw, 2.25rem);
   --size-title: 1.17rem;
   --size-lead: 1.1rem;
   --size-body: 1rem;
@@ -19,7 +20,6 @@
   --size-control: 0.85rem;
   --size-quote: 1.05rem;
   --size-small: 0.9rem;
-  --size-queue-numeral: 1.5rem;
   --size-ticket-numeral: 1.75rem;
 
   --font-led: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -90,8 +90,8 @@ h1 {
   font-family: var(--font-led);
   font-size: var(--size-display);
   font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -0.04em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
 }
 
 h2 {
@@ -156,7 +156,6 @@ input {
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease, filter 120ms ease;
 }
 
 .btn:hover {
@@ -328,51 +327,87 @@ input {
   display: none;
 }
 
-/* The rolling line: the board is live. */
-.ticker {
+/* The measure rail: the board is measured, not scrolled in a loop. */
+.measure-rail {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: 38px;
-  padding: 0.35rem 0;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(117, 221, 2, 0.28);
+  gap: 0.35rem 1rem;
+  min-height: 34px;
+  padding: 0.35rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   font-family: var(--font-led);
   font-size: var(--size-readout);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-green);
+  color: var(--color-gray-light);
 }
 
-.ticker-tag {
+.measure-rail-fill {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(var(--measure-progress, 0) * 100%);
+  height: 2px;
+  background: var(--color-green);
+}
+
+/* Glass pane signature: intact by default (reduced motion / no JS). */
+.glass-pane {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.glass-pane .glass-outline {
+  fill: none;
+  stroke: var(--color-gray-light);
+  stroke-width: 1.5;
+}
+
+.glass-pane .glass-crack {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 0;
+}
+
+.glass-pane.is-intact .glass-crack {
+  stroke-dashoffset: 0;
+}
+
+.measure-rail-tag {
   flex: none;
-  align-self: stretch;
   display: inline-flex;
   align-items: center;
+  align-self: stretch;
   margin: -0.35rem 0;
   padding: 0 0.8rem;
   background: var(--color-green);
   color: var(--color-ink);
 }
 
-.ticker-window {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.ticker-track {
+.measure-rail-ticks {
   display: flex;
-  width: max-content;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 
-.ticker-track span {
-  padding: 0.2rem 2rem 0.2rem 0;
+.measure-rail-ticks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   white-space: nowrap;
 }
 
-@keyframes board-ticker {
-  to { transform: translateX(-50%); }
+.measure-rail-ticks > span::before {
+  content: "";
+  width: 1px;
+  height: 0.7em;
+  background: currentColor;
 }
 
 @keyframes senha-flip {
@@ -397,8 +432,36 @@ input {
   max-width: 24ch;
 }
 
-.hero-senhas {
-  display: none;
+/* A measured glass pane, drawn in hairlines instead of a photograph. */
+.hero-glass {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.hero-glass-pane {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-glass-pane .pane-outline { fill: none; stroke: var(--color-gray-light); stroke-width: 1.5; }
+.hero-glass-pane .pane-screen { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+.hero-glass-pane .pane-crack { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.5; }
+.hero-glass-pane .pane-crack-minor { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+.hero-glass-pane .pane-measure { fill: none; stroke: var(--color-green); stroke-width: 1.5; }
+.hero-glass-pane .pane-tick { fill: none; stroke: rgba(217, 217, 217, 0.4); stroke-width: 1; }
+
+.hero-glass-caption {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-led);
+  font-size: var(--size-readout);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gray-light);
 }
 
 .lit {
@@ -594,43 +657,35 @@ input {
   color: var(--color-gray);
 }
 
-/* Three jobs that arrived at the counter. */
-.queue-label {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-led);
-  font-size: var(--size-label);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* The brand differential: a ruled band that carries the Barcarena claim. */
+.glass-highlight {
+  border-top: 3px solid var(--color-green);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glass-highlight-inner {
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.glass-highlight h2 {
+  max-width: 36rem;
+  font-size: var(--size-feature);
+  line-height: 1.05;
+}
+
+.glass-highlight p {
+  max-width: 48rem;
+  margin-bottom: 1.25rem;
   color: var(--color-gray-light);
 }
 
-.hero-queue {
-  max-width: 40rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.hero-queue li {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.75rem;
-  align-items: baseline;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  font-family: var(--font-led);
-  font-size: 0.9rem;
-}
-
-.queue-no {
-  font-size: var(--size-queue-numeral);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
+.glass-highlight .text-link {
   color: var(--color-green);
+}
+
+.glass-highlight .text-link:hover {
+  color: var(--color-white);
 }
 
 /* Guarantees, ruled onto the same board. */
@@ -675,6 +730,46 @@ input {
 .trust-grid span {
   font-size: var(--size-small);
   color: var(--color-gray-light);
+}
+
+/* Four steps, ruled like a work order. */
+.process-list {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.process-no {
+  font-family: var(--font-led);
+  font-size: var(--size-ticket-numeral);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-green);
+}
+
+.process-step h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-led);
+  color: var(--color-white);
+}
+
+.process-step p {
+  margin: 0;
+  color: var(--color-gray-light);
+  font-size: var(--size-small);
 }
 
 /* Six senhas called in order, on one continuous rail. */
@@ -781,7 +876,6 @@ input {
   border-right: 2px solid var(--color-green);
   transform: rotate(45deg) scale(0.7);
   opacity: 0.55;
-  transition: transform 160ms ease, opacity 160ms ease;
 }
 
 .service-card:hover .senha-chevron {
@@ -1024,8 +1118,12 @@ input {
   outline-color: var(--color-green);
 }
 
-.site-header :focus-visible,
-.ticker :focus-visible {
+.site-header :focus-visible {
+  outline-color: var(--color-green);
+}
+
+.glass-highlight :focus-visible,
+.process :focus-visible {
   outline-color: var(--color-green);
 }
 
@@ -1039,8 +1137,21 @@ input {
     scroll-behavior: smooth;
   }
 
-  .ticker-track {
-    animation: board-ticker 34s linear infinite;
+  .btn {
+    transition: background-color 120ms ease, color 120ms ease, filter 120ms ease;
+  }
+
+  .senha-chevron {
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+
+  .glass-pane .glass-crack {
+    stroke-dashoffset: 180;
+    transition: stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-pane.is-intact .glass-crack {
+    stroke-dashoffset: 0;
   }
 
   .os-ticket.is-ready .os-kicker {
@@ -1089,6 +1200,11 @@ input {
     gap: 0.7rem;
   }
 
+  .process-step {
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.7rem;
+  }
+
   .proof-ledger > div {
     grid-template-columns: 1fr;
     gap: 0.25rem;
@@ -1126,53 +1242,22 @@ input {
 
   .hero-inner {
     grid-template-columns: 1.05fr 0.95fr;
+    grid-template-areas:
+      "copy ticket"
+      "glass ticket";
+    align-items: start;
   }
 
   .hero-copy {
-    grid-column: 1;
-    grid-row: 1;
+    grid-area: copy;
   }
 
   .os-ticket {
-    grid-column: 2;
-    grid-row: 1;
+    grid-area: ticket;
   }
 
-  .hero-senhas {
-    grid-column: 2;
-    grid-row: 2;
-    display: block;
-  }
-
-  .hero-senhas-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  .hero-senhas-list li {
-    display: grid;
-    grid-template-columns: 2rem 1fr;
-    gap: 0.75rem;
-    padding: 0.3rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    font-family: var(--font-led);
-    font-size: var(--size-readout);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-gray-light);
-  }
-
-  .hero-senhas-list span {
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-green);
-  }
-
-  .hero-queue-wrap {
-    grid-column: 1 / -1;
-    grid-row: 3;
+  .hero-glass {
+    grid-area: glass;
   }
 
   .os-fields {
@@ -1180,6 +1265,12 @@ input {
   }
 
   .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  .process-list {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
     column-gap: 2.5rem;
   }
@@ -1199,3 +1290,357 @@ input {
     display: none;
   }
 }
+
+/* Glass page (paper dossier) */
+.glass-page {
+  background-color: var(--color-paper-tint);
+  background-image: none;
+  color: var(--color-ink);
+}
+
+.glass-page .site-header {
+  border-bottom-color: var(--color-green);
+}
+
+.glass-page .hero {
+  padding-top: 3rem;
+}
+
+.glass-page .hero-meta,
+.glass-page .hero-lead,
+.glass-page .section-heading p {
+  color: var(--color-gray);
+}
+
+.hero-display {
+  margin: 0 0 1rem;
+  font-family: var(--font-led);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  max-width: 18ch;
+}
+
+.glass-page .hero-inner {
+  align-items: start;
+}
+
+.glass-claim-band,
+.compare,
+.worth,
+.process,
+.keep,
+.security,
+.before-after,
+.faq,
+.glass-cta {
+  padding-top: 0;
+}
+
+.glass-claim-band .section-heading,
+.compare .section-heading,
+.worth .section-heading,
+.process .section-heading,
+.keep .section-heading,
+.security .section-heading,
+.before-after .section-heading,
+.faq .section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.glass-claim-band h2 {
+  max-width: 18ch;
+}
+
+/* Comparator */
+.comparator {
+  max-width: 70rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.comparator-column {
+  padding: 1.25rem;
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+}
+
+.comparator-column--featured {
+  border-color: var(--color-green);
+  border-width: 3px;
+}
+
+.comparator-label {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-led);
+  font-size: var(--size-readout);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+}
+
+.comparator-column h3 {
+  margin-bottom: 1rem;
+  font-family: var(--font-led);
+  font-size: var(--size-title);
+}
+
+.comparator-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.comparator-list li,
+.comparator-row {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-gray-light);
+}
+
+.comparator-key {
+  font-family: var(--font-led);
+  font-size: var(--size-readout);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.compare-note {
+  max-width: 70rem;
+  margin: 1rem auto 0;
+  color: var(--color-gray);
+}
+
+/* Worth it */
+.worth-grid {
+  max-width: 70rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.worth-card {
+  padding: 1.25rem;
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+}
+
+.worth-card h3 {
+  font-family: var(--font-led);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.check-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.check-list--plain {
+  list-style: disc;
+}
+
+/* Process variant */
+.process-list--five .process-step {
+  border-top-color: var(--color-gray-light);
+}
+
+/* Preservation / security */
+.preservation-list,
+.security-list {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.preservation-list li,
+.security-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-gray-light);
+}
+
+.preservation-mark {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.25rem;
+  border: 2px solid var(--color-green);
+  border-radius: 2px;
+}
+
+/* Before/after mock gallery */
+.before-after-grid {
+  max-width: 70rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.before-after-card {
+  margin: 0;
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+.before-after-art {
+  padding: 1rem;
+  background: var(--color-paper-tint);
+  border-bottom: 1px solid var(--color-gray-light);
+}
+
+.before-after-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.before-after-card figcaption {
+  padding: 1rem;
+}
+
+.before-after-card p {
+  margin: 0.6rem 0 0;
+  color: var(--color-gray);
+}
+
+.mock-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+  font-family: var(--font-led);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: transparent;
+}
+
+/* FAQ */
+.faq-list {
+  max-width: 70rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 0;
+}
+
+.faq-item {
+  border-top: 1px solid var(--color-gray-light);
+  padding: 0.9rem 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-family: var(--font-led);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  align-items: center;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::marker { content: ""; }
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  color: var(--color-green);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.faq-item[open] summary::after { content: "−"; }
+
+.faq-item p {
+  margin: 0.75rem 0 0;
+  max-width: 48rem;
+  color: var(--color-gray);
+}
+
+/* Glass CTA / contact */
+.glass-cta {
+  padding-top: 0;
+}
+
+.glass-cta-inner {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border-radius: var(--radius-panel);
+}
+
+.glass-cta-inner p {
+  color: var(--color-gray-light);
+}
+
+.glass-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.glass-page .site-footer {
+  background: transparent;
+  color: var(--color-ink);
+  border-top-color: var(--color-gray-light);
+}
+
+.glass-page .footer-brand span,
+.glass-page .footer-nav a {
+  color: var(--color-gray);
+}
+
+.glass-page .site-footer a:hover {
+  color: var(--color-ink);
+}
+
+.glass-page .site-nav a {
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .comparator {
+    grid-template-columns: 1fr 1fr;
+  }
+  .worth-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .before-after-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.glass-pane-figure {
+  margin: 1.25rem 0 0;
+  max-width: 14rem;
+}
+.glass-page .glass-pane .glass-crack { stroke: var(--color-gray); }

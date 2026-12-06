@@ -1,6 +1,6 @@
 ---
 name: TechCell
-description: Assistência técnica de celulares em Barcarena/PA — página única, painel de senhas iluminado sobre campo de matriz de pontos.
+description: Assistência técnica de celulares em Barcarena/PA — Ateliê de precisão. Home em bancada escura iluminada e página de troca de vidro em dossiê claro.
 colors:
   signal-lime: "#75DD02"
   workshop-ink: "#0C1014"
@@ -11,10 +11,10 @@ colors:
 typography:
   display:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
-    fontSize: "clamp(2rem, 7vw, 3.4rem)"
+    fontSize: "clamp(2.25rem, 8vw, 4.5rem)"
     fontWeight: 700
-    lineHeight: 1.03
-    letterSpacing: "-0.04em"
+    lineHeight: 0.98
+    letterSpacing: "-0.05em" 
   headline:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
     fontSize: "1.5rem"
@@ -181,7 +181,7 @@ The palette is a binding client constraint: the logo's lime, white, black and gr
 
 ### Hierarchy
 
-- **Display** (700, `clamp(2rem, 7vw, 3.4rem)`, 1.03, tracking −0.04em): the hero `h1` only; the highlighted place name is lime with a 3px underline.
+- **Display** (700, `clamp(2.25rem, 8vw, 4.5rem)`, 1.03, tracking −0.04em): the hero `h1` only; the highlighted place name is lime with a 3px underline.
 - **Headline** (700, 1.5rem): section `h2`.
 - **Ticket number** (700, 1.75rem, tabular numerals): the lit senha numeral on each service row.
 - **Queue number** (700, 1.5rem, tabular numerals): the three example jobs in the first viewport.
@@ -282,3 +282,11 @@ Flat white bar below 768px with a 3px lime top edge and one full-width ink butto
 - **Don't** set long passages in uppercase; the readout voice is for short labels and facts.
 - **Don't** use `(91) 98524-2860` (printed in the logo art) as a contact; only `(91) 99345-5018`.
 - **Don't** publish customer quotes without the speaker's authorization.
+
+## Direção atual — Ateliê de precisão
+
+- **Home (`index.html`)**: bancada escura iluminada (tinta + lima), ficha de atendimento, medida/rail, prova verificável.
+- **Troca de vidro (`troca-de-vidro.html`)**: dossiê técnico em papel claro, comparativo módulo × vidro, FAQ, galeria antes/depois mockada.
+- **Assinatura**: vidro SVG com trinca que se recompõe (`.glass-pane` / `.glass-crack`) e trilho de medida (`.measure-rail`).
+- **Movimento**: só dentro de `@media (prefers-reduced-motion: no-preference)`; sem marquee/loop infinito.
+- **Mock**: marcado com `data-mock` e bloqueado por `npm run release:check`.
