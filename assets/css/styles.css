@@ -354,6 +354,31 @@ input {
   background: var(--color-green);
 }
 
+/* Glass pane signature: intact by default (reduced motion / no JS). */
+.glass-pane {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.glass-pane .glass-outline {
+  fill: none;
+  stroke: var(--color-gray-light);
+  stroke-width: 1.5;
+}
+
+.glass-pane .glass-crack {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 0;
+}
+
+.glass-pane.is-intact .glass-crack {
+  stroke-dashoffset: 0;
+}
+
 .measure-rail-tag {
   flex: none;
   display: inline-flex;
@@ -1120,6 +1145,15 @@ input {
     transition: transform 160ms ease, opacity 160ms ease;
   }
 
+  .glass-pane .glass-crack {
+    stroke-dashoffset: 180;
+    transition: stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-pane.is-intact .glass-crack {
+    stroke-dashoffset: 0;
+  }
+
   .os-ticket.is-ready .os-kicker {
     animation: senha-flip 360ms steps(3, end);
   }
@@ -1604,3 +1638,9 @@ input {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.glass-pane-figure {
+  margin: 1.25rem 0 0;
+  max-width: 14rem;
+}
+.glass-page .glass-pane .glass-crack { stroke: var(--color-gray); }

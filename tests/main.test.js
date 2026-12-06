@@ -294,3 +294,43 @@ test("an empty glass ficha blocks its submit and focuses the model", async () =>
     assert.ok(f.model.focused);
   });
 });
+
+test("initMeasureRail writes scroll progress to the measure rail", async () => {
+  const rail = { style: { value: "", setProperty(name, value) { this.value = value; } } };
+  const board = { style: { setProperty() {} } };
+  const services = makeEl({ getBoundingClientRect: () => ({ top: -100, height: 400 }) });
+  const previousWindow = globalThis.window;
+  globalThis.window = { innerHeight: 800, addEventListener() {}, requestAnimationFrame: (fn) => { fn(); return 1; } };
+  try {
+    await withDoc(makeDoc({ ".measure-rail": rail, "#servicos": services, ".senha-board": board }), async () => {
+      const { initMeasureRail } = await import("../assets/js/main.js");
+      initMeasureRail();
+      assert.match(rail.style.value, /^\d\.\d{3}$/);
+    });
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
+
+test("initGlassPane marks the pane intact when it enters the viewport", async () => {
+  const pane = makeEl();
+  let notify;
+  class FakeObserver {
+    constructor(callback) { notify = callback; }
+    observe() {}
+  }
+  const previousWindow = globalThis.window;
+  globalThis.window = { IntersectionObserver: FakeObserver };
+  try {
+    await withDoc(makeDoc({ ".glass-pane": pane }), async () => {
+      const { initGlassPane } = await import("../assets/js/glass.js");
+      initGlassPane();
+      notify([{ isIntersecting: true }]);
+      assert.ok(pane.classList.contains("is-intact"));
+    });
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});

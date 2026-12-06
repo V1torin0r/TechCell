@@ -145,19 +145,22 @@ export function initReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
-export function initServiceRail() {
+export function initMeasureRail() {
+  const rail = document.querySelector(".measure-rail");
   const services = document.querySelector("#servicos");
   const board = document.querySelector(".senha-board");
-  if (!services || !board || typeof window === "undefined") return;
+  if ((!rail && !board) || typeof window === "undefined") return;
 
   let frame = 0;
   const update = () => {
     frame = 0;
-    if (!services.getBoundingClientRect) return;
+    if (!services?.getBoundingClientRect) return;
     const rect = services.getBoundingClientRect();
     const span = rect.height - window.innerHeight * 0.4;
     const progress = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
-    board.style.setProperty("--line-progress", progress.toFixed(3));
+    const value = progress.toFixed(3);
+    if (rail?.style?.setProperty) rail.style.setProperty("--measure-progress", value);
+    if (board?.style?.setProperty) board.style.setProperty("--line-progress", value);
   };
   const schedule = () => {
     if (frame) return;
@@ -174,7 +177,7 @@ function start() {
   initNavToggle();
   initTicket();
   initStickyCta();
-  initServiceRail();
+  initMeasureRail();
   initReveal();
 }
 
