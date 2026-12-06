@@ -51,3 +51,21 @@ ainda depende do cliente. Toda string mock no HTML tem um ID correspondente em
 - Itens `falta` não viram copy inventada; entram quando o cliente fornecer o material.
 - O número impresso na logo, `(91) 98524-2860`, não é fato de contato e não aparece aqui
   como canal.
+
+## Mocks ativos (M1)
+
+| ID | Página | Tipo | Status | Substituir por |
+| --- | --- | --- | --- | --- |
+| `glass-before-after-01` | `troca-de-vidro.html` | image (SVG ilustrativo) | mock | Foto real autorizada antes/depois |
+| `glass-before-after-02` | `troca-de-vidro.html` | image (SVG ilustrativo) | mock | Foto real autorizada antes/depois |
+
+## Faltam (cliente / M2)
+
+- Foto real da fachada/bancada (autorizada).
+- Foto real antes/depois da troca de vidro (autorizada).
+- Depoimentos reais com autorização.
+- Prazo de garantia definido.
+- Tempo médio de reparo (se quiser publicar).
+- Faixa de preço ou "a partir de" (opcional).
+- Domínio e hospedagem.
+- Perfil da Empresa no Google.

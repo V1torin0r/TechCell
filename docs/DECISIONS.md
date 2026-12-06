@@ -80,3 +80,11 @@ consequência. O spec em `docs/superpowers/specs/2026-12-06-techcell-brand-site-
   ligação.
 - **Consequência:** se analytics entrar no futuro, será ferramenta privacy-friendly com
   aviso/consentimento e novo registro aqui.
+
+## 2026-12-06 — Brand site
+- Arquitetura híbrida: home vitrine + `troca-de-vidro.html`.
+- Direção "Ateliê de precisão".
+- Claim pública limitada a Barcarena: "A única assistência de Barcarena que troca só o vidro".
+- M1 dev-complete com mocks etiquetados; M2 publicável só com conteúdo real.
+- Mensagem glass: "Olá! Vim pelo site da TechCell. Meu vidro trincou, mas a tela funciona. Modelo: ___. Posso mandar uma foto?"
+- Depoimentos/foto de loja fora da v1.
