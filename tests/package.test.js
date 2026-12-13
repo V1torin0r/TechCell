@@ -11,3 +11,11 @@ test("dev script serves the project over HTTP on port 8000", () => {
   assert.doesNotMatch(pkg.scripts.dev, /python/);
   assert.match(source, /DEFAULT_PORT\s*=\s*8000/);
 });
+
+test("check scripts run the mock audit", () => {
+  for (const name of ["check", "check:mocks", "release:check"]) {
+    assert.ok(pkg.scripts[name], `missing ${name} script`);
+    assert.match(pkg.scripts[name], /scripts\/check-mocks\.js/);
+  }
+  assert.match(pkg.scripts["release:check"], /--fail-on-mock/);
+});

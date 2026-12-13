@@ -7,6 +7,9 @@
   },
   "scripts": {
     "dev": "node scripts/dev-server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "check:mocks": "node scripts/check-mocks.js",
+    "check": "node --test && node scripts/check-mocks.js",
+    "release:check": "node --test && node scripts/check-mocks.js --fail-on-mock"
   }
 }

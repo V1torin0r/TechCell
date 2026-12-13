@@ -55,3 +55,11 @@ docs/superpowers/          design document e plano de implementação
 4. **Envie a URL para o Google Search Console** e acompanhe a consulta "assistência de celular em Barcarena".
 5. **Confira os dois botões de contato** no celular: WhatsApp (`wa.me/5591993455018`) e ligação (`tel:+5591993455018`).
 6. **Confira o layout no celular** (largura ~360px): sem rolagem horizontal, seis serviços legíveis e botões tocáveis.
+
+## Páginas
+- `index.html` — vitrine da marca.
+- `troca-de-vidro.html` — troca só do vidro (diferencial).
+
+## Conteúdo
+- Real onde existe fato; mock só onde falta prova (`data-mock` + `content/mocks.json`).
+- `npm run release:check` bloqueia publicação enquanto houver mock.

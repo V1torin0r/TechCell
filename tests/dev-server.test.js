@@ -60,3 +60,9 @@ test("HEAD returns headers without a body", async () => {
   assert.equal(response.status, 200);
   assert.equal(response.body, "");
 });
+
+test("serves the glass page", async () => {
+  const response = await get("/troca-de-vidro.html");
+  assert.equal(response.status, 200);
+  assert.match(response.body, /Troca de vidro em Barcarena/);
+});
